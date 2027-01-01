@@ -6,6 +6,9 @@
 <title>Enhös — Typeface Family</title>
 <style>
   @font-face{font-family:"Enhös";src:url("fonts/Enhos-Regular.woff2") format("woff2"),url("fonts/Enhos-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"Enhös";src:url("fonts/Enhos-Medium.woff2") format("woff2"),url("fonts/Enhos-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+  @font-face{font-family:"Enhös";src:url("fonts/Enhos-Bold.woff2") format("woff2"),url("fonts/Enhos-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+  @font-face{font-family:"Enhös";src:url("fonts/Enhos-Black.woff2") format("woff2"),url("fonts/Enhos-Black.ttf") format("truetype");font-weight:900;font-style:normal;font-display:swap}
   @font-face{font-family:"Enhös";src:url("fonts/Enhos-Italic.woff2") format("woff2"),url("fonts/Enhos-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
   @font-face{font-family:"Enhös Mono";src:url("fonts/EnhosMono-Regular.woff2") format("woff2"),url("fonts/EnhosMono-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
   :root{--ink:#12110f;--paper:#f4f1ea;--muted:#6f6a60;--accent:#b3442a;--rule:#d8d2c4}
@@ -60,6 +63,9 @@
   <section id="specimen">
     <h2>Specimen</h2>
     <p class="spec-roman">Sphinx of black quartz, judge my vow. Handgloves &amp; 0123456789</p>
+    <p class="spec-roman" style="font-weight:500">Medium — Hamburgefonstiv, quick brown fox.</p>
+    <p class="spec-roman" style="font-weight:700">Bold — Hamburgefonstiv, quick brown fox.</p>
+    <p class="spec-roman" style="font-weight:900">Black — Hamburgefonstiv</p>
     <p class="spec-italic">The quick brown fox jumps over the lazy dog — italic voice.</p>
     <pre class="spec-mono">const enhos = "The quick brown fox 0123456789"; // Mono 400</pre>
   </section>
@@ -67,8 +73,8 @@
   <section id="family">
     <h2>Family</h2>
     <div class="cols">
-      <div class="card"><h3>Enhös Regular</h3><p>Upright text face. Geometric skeleton, flat terminals, 68-glyph v0.1 set.</p></div>
-      <div class="card italic"><h3>Enhös Italic</h3><p>Slanted companion for emphasis and captions. True italics are on the v0.3 roadmap.</p></div>
+      <div class="card"><h3>Enhös Roman</h3><p>Four weights — Regular, Medium, Bold, Black — built on smooth curved outlines with flat terminals.</p></div>
+      <div class="card italic"><h3>Enhös Italic</h3><p>Slanted companion for emphasis and captions. True italics are on the roadmap.</p></div>
       <div class="card mono"><h3>Enhös Mono</h3><p>Fixed 600-unit advance for code and tables.</p></div>
     </div>
   </section>

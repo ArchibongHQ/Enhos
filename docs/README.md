@@ -5,33 +5,42 @@
 **Designer:** Peter Archibong
 **© 2027 Peter Archibong — All rights reserved**
 
+## Links
+
+- Repository: https://github.com/ArchibongHQ/Enhos
+- Specimen site: https://archibonghq.github.io/Enhos/
+- Licence: docs/EULA.md
+- Design brief: docs/DESIGN-BRIEF.md
+
 ## Overview
 
-Enhös is an original neo-grotesque typeface family designed for clarity in digital and print use. The family target:
+Enhös is an original neo-grotesque typeface family designed for text, interface and code use. All outlines are drawn from scratch; no outlines, metrics or feature code are copied from any existing font.
 
-- **Roman** (variable weight 200–900)
-- **Italic** (variable weight 200–900)
-- **Mono 400** (fixed width, coding-optimized)
+## Current status: v0.2 (curved outlines)
 
-All outlines are drawn from scratch. No outlines, metrics, or feature code are copied from any existing font.
-
-## Current status: v0.1 (engineering skeleton)
-
-The fonts in `fonts/` are a first working build: real TrueType outlines, Basic Latin glyph set, single Regular weight. Letterforms are intentionally geometric — this build proves the pipeline (metrics, cmap, name table, rendering). Drawing refinement is the next phase.
+- Smooth curved outlines (cubic Béziers converted to TrueType quadratics)
+- Full Basic Latin: A–Z, a–z, 0–9, common punctuation (81 glyphs per style)
+- Weights: Regular 400, Medium 500, Bold 700, Black 900
+- Enhös Italic (slanted companion of Regular)
+- Enhös Mono Regular (fixed 600-unit advance)
+- Formats: TTF + WOFF2 for every style
 
 ## Metrics
 
 | Parameter | Value |
 |---|---|
 | UPM | 1000 |
-| Ascender / Descender | 800 / −250 |
+| Ascender / Descender | 780 / −240 |
 | Cap height | 720 |
 | x-height | 540 |
-| Stem (Regular) | 92 |
+| Stem (Regular) | 78 |
 
-## OpenType features (v0.1)
+## Still planned
 
-None yet — glyph set and metrics only. `liga`, `tnum`, `ss01`, `ss02`, `calt`, `ccmp`, `ordn`, `sups` are scheduled for v0.2.
+- Variable `wght` axis 200–900 (currently static weights)
+- OpenType features: `liga`, `tnum`, `ss01`/`ss02`, `zero`
+- True drawn italic masters, kerning, hinting
+- Extended Latin (diacritics), Mono italic/bold
 
 ## License
 
@@ -40,8 +49,8 @@ Enhös is a **paid commercial typeface**:
 - Perpetual, one-off licence fees (Desktop / Web / App / Advertising / Broadcast / OEM / Enterprise tiers)
 - **Trial fonts** restricted to evaluation; no commercial output
 - **Not available on Google Fonts** or any free font library
-- Full licence text: see `docs/EULA.md` (owner: Peter Archibong)
+- Full licence text: `docs/EULA.md` (owner: Peter Archibong)
 
 ## Contact
 
-Open an issue on this repository, or contact the designer via GitHub.
+Open an issue on this repository.
