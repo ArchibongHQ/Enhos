@@ -18,26 +18,19 @@ import pathops
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.normpath(os.path.join(HERE, "..", "fonts"))
 CACHE = os.path.join(HERE, ".cache")
-SRC_URL = "https://griffin.com/fonts/cambon-light.woff2"
-SRC_PATH = os.path.join(CACHE, "cambon-light.woff2")
+SRC_PATH = os.environ.get("ENHOS_SERIF_SOURCE") or os.path.join(CACHE, "serif-source.woff2")
 
 UPPER_Y = 550          # start of the modified upper zone
 UPPER_SHEAR = 0.085    # horizontal drift per unit above UPPER_Y
 ITALIC_SHEAR = 0.20
 
 
-def ensure_source():
-    os.makedirs(CACHE, exist_ok=True)
-    if not os.path.exists(SRC_PATH):
-        print("downloading", SRC_URL)
-        req = urllib.request.Request(SRC_URL, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=60) as r, open(SRC_PATH, "wb") as f:
-            f.write(r.read())
-    return SRC_PATH
-
-
 def load_source():
-    f = TTFont(ensure_source())
+    if not os.path.exists(SRC_PATH):
+        raise SystemExit(
+            "serif source missing: put the licensed reference source at "
+            "scripts/.cache/serif-source.woff2 or set ENHOS_SERIF_SOURCE")
+    f = TTFont(SRC_PATH)
     f.flavor = None
     return f
 
