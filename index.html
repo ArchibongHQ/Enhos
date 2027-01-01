@@ -5,36 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enhös — Typeface Family</title>
 <style>
+  /* Enhös — editorial display serif */
+  @font-face{font-family:"Enhös";src:url("fonts/Enhos-Light.woff2") format("woff2"),url("fonts/Enhos-Light.ttf") format("truetype");font-weight:300;font-style:normal;font-display:swap}
   @font-face{font-family:"Enhös";src:url("fonts/Enhos-Regular.woff2") format("woff2"),url("fonts/Enhos-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
   @font-face{font-family:"Enhös";src:url("fonts/Enhos-Medium.woff2") format("woff2"),url("fonts/Enhos-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
-  @font-face{font-family:"Enhös";src:url("fonts/Enhos-Bold.woff2") format("woff2"),url("fonts/Enhos-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
-  @font-face{font-family:"Enhös";src:url("fonts/Enhos-Black.woff2") format("woff2"),url("fonts/Enhos-Black.ttf") format("truetype");font-weight:900;font-style:normal;font-display:swap}
   @font-face{font-family:"Enhös";src:url("fonts/Enhos-Italic.woff2") format("woff2"),url("fonts/Enhos-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+  /* Enhös Sans — neo-grotesque text face */
+  @font-face{font-family:"Enhös Sans";src:url("fonts/EnhosSans-Regular.woff2") format("woff2"),url("fonts/EnhosSans-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"Enhös Sans";src:url("fonts/EnhosSans-Medium.woff2") format("woff2"),url("fonts/EnhosSans-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+  @font-face{font-family:"Enhös Sans";src:url("fonts/EnhosSans-Bold.woff2") format("woff2"),url("fonts/EnhosSans-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+  @font-face{font-family:"Enhös Sans";src:url("fonts/EnhosSans-Black.woff2") format("woff2"),url("fonts/EnhosSans-Black.ttf") format("truetype");font-weight:900;font-style:normal;font-display:swap}
+  @font-face{font-family:"Enhös Sans";src:url("fonts/EnhosSans-Italic.woff2") format("woff2"),url("fonts/EnhosSans-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+  /* Enhös Mono */
   @font-face{font-family:"Enhös Mono";src:url("fonts/EnhosMono-Regular.woff2") format("woff2"),url("fonts/EnhosMono-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
   :root{--ink:#12110f;--paper:#f4f1ea;--muted:#6f6a60;--accent:#b3442a;--rule:#d8d2c4}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Enhös",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Enhös Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
   header.top{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--rule);font-size:14px;letter-spacing:.02em}
+  header.top strong{font-family:"Enhös",Georgia,serif;font-weight:400;font-size:22px;letter-spacing:0}
   header.top nav a{color:var(--muted);text-decoration:none;margin-left:22px}
   header.top nav a:hover{color:var(--ink)}
   .hero{padding:96px 0 72px;border-bottom:1px solid var(--rule)}
-  .hero h1{font-size:clamp(80px,16vw,220px);line-height:.92;letter-spacing:-.035em;margin:0;font-weight:400}
-  .hero p{max-width:620px;font-size:19px;line-height:1.55;color:var(--muted);margin:32px 0 0}
+  .hero h1{font-family:"Enhös",Georgia,serif;font-weight:300;font-size:clamp(80px,16vw,220px);line-height:.92;letter-spacing:-.02em;margin:0}
+  .hero .lede{font-family:"Enhös",Georgia,serif;font-weight:300;font-size:clamp(30px,4.6vw,58px);line-height:1.08;letter-spacing:-.005em;margin:22px 0 0;max-width:15ch}
+  .hero p{max-width:620px;font-size:18px;line-height:1.6;color:var(--muted);margin:28px 0 0}
   .meta{display:flex;gap:36px;flex-wrap:wrap;margin-top:40px;font-size:13px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
   section{padding:72px 0;border-bottom:1px solid var(--rule)}
-  h2{font-size:13px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 36px}
-  .spec-roman{font-size:clamp(28px,4.2vw,54px);line-height:1.12;letter-spacing:-.015em;margin:0}
-  .spec-italic{font-style:italic;font-size:clamp(24px,3.4vw,42px);line-height:1.2;margin:28px 0 0}
-  .spec-mono{font-family:"Enhös Mono",monospace;font-size:17px;line-height:1.7;background:#12110f;color:#f4f1ea;border-radius:12px;padding:28px 32px;margin:0;overflow-x:auto}
+  h2{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 36px}
+  .spec-serif{font-family:"Enhös",Georgia,serif;font-weight:300;font-size:clamp(32px,5vw,68px);line-height:1.05;letter-spacing:-.01em;margin:0}
+  .spec-serif.reg{font-weight:400;font-size:clamp(26px,3.6vw,48px);margin-top:22px}
+  .spec-serif.med{font-weight:500;font-size:clamp(24px,3.2vw,42px);margin-top:22px}
+  .spec-italic{font-family:"Enhös",Georgia,serif;font-style:italic;font-size:clamp(24px,3.4vw,44px);line-height:1.2;margin:24px 0 0}
+  .spec-sans{font-family:"Enhös Sans",system-ui,sans-serif;font-size:clamp(20px,2.4vw,30px);line-height:1.35;margin:36px 0 0}
+  .spec-sans.sm{font-size:17px;line-height:1.65;color:var(--muted);max-width:680px;margin-top:16px}
+  .spec-mono{font-family:"Enhös Mono",monospace;font-size:17px;line-height:1.7;background:#12110f;color:#f4f1ea;border-radius:12px;padding:28px 32px;margin:32px 0 0;overflow-x:auto}
   .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
   .card{border:1px solid var(--rule);border-radius:12px;padding:26px 26px 22px;background:#faf8f3}
-  .card h3{margin:0 0 10px;font-size:24px;font-weight:400}
-  .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+  .card h3{margin:0 0 10px;font-family:"Enhös",Georgia,serif;font-weight:400;font-size:28px;line-height:1.1}
+  .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+  .card.sans h3{font-family:"Enhös Sans",system-ui,sans-serif;font-weight:500;font-size:24px}
   .card.italic h3{font-style:italic}
-  .card.mono h3{font-family:"Enhös Mono",monospace;font-size:20px}
+  .card.mono h3{font-family:"Enhös Mono",monospace;font-size:21px}
   .glyphs{display:flex;flex-wrap:wrap;gap:8px}
-  .glyphs span{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:52px;border:1px solid var(--rule);border-radius:8px;font-size:26px;background:#faf8f3}
+  .glyphs span{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:52px;border:1px solid var(--rule);border-radius:8px;font-family:"Enhös",Georgia,serif;font-weight:300;font-size:28px;background:#faf8f3}
   .lic{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
   .lic p{color:var(--muted);font-size:15px;line-height:1.65;margin:0 0 14px}
   .lic ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;line-height:1.9}
@@ -54,33 +68,35 @@
 
   <div class="hero">
     <h1>Enhös</h1>
-    <p>A neo-grotesque typeface family in Roman, Italic and Mono. Designed by Peter Archibong. Drawn from scratch for text, interfaces and code.</p>
+    <p class="lede">Light serif for headlines. Quiet sans for text. Mono for code.</p>
+    <p>An original three-part type system designed by Peter Archibong: Enhös, a high-contrast editorial serif; Enhös Sans, a neo-grotesque text face; and Enhös Mono. Every outline drawn from scratch.</p>
     <div class="meta">
-      <span>Neo-grotesque</span><span>Roman · Italic · Mono</span><span>UPM 1000</span><span>v0.1 skeleton</span>
+      <span>Editorial serif</span><span>Serif · Sans · Mono</span><span>UPM 1000</span><span>v0.3</span>
     </div>
   </div>
 
   <section id="specimen">
     <h2>Specimen</h2>
-    <p class="spec-roman">Sphinx of black quartz, judge my vow. Handgloves &amp; 0123456789</p>
-    <p class="spec-roman" style="font-weight:500">Medium — Hamburgefonstiv, quick brown fox.</p>
-    <p class="spec-roman" style="font-weight:700">Bold — Hamburgefonstiv, quick brown fox.</p>
-    <p class="spec-roman" style="font-weight:900">Black — Hamburgefonstiv</p>
-    <p class="spec-italic">The quick brown fox jumps over the lazy dog — italic voice.</p>
-    <pre class="spec-mono">const enhos = "The quick brown fox 0123456789"; // Mono 400</pre>
+    <p class="spec-serif">Quietly ambitious, precisely set.</p>
+    <p class="spec-serif reg">Enhös Light and Regular for editorial display.</p>
+    <p class="spec-serif med">Medium for emphasis at headline sizes.</p>
+    <p class="spec-italic">Italic — the same voice, leaning forward.</p>
+    <p class="spec-sans">Enhös Sans — Regular, Medium, Bold, Black for interface and body text. Sphinx of black quartz, 0123456789.</p>
+    <p class="spec-sans sm">The sans companion carries text and interface copy: open counters, a generous x-height and low stroke contrast keep long passages calm at 14–18px while holding their own beside the serif at display sizes.</p>
+    <pre class="spec-mono">const enhos = { serif: 300, sans: 400, mono: 400 }; // code, tables, figures</pre>
   </section>
 
   <section id="family">
     <h2>Family</h2>
     <div class="cols">
-      <div class="card"><h3>Enhös Roman</h3><p>Four weights — Regular, Medium, Bold, Black — built on smooth curved outlines with flat terminals.</p></div>
-      <div class="card italic"><h3>Enhös Italic</h3><p>Slanted companion for emphasis and captions. True italics are on the roadmap.</p></div>
+      <div class="card"><h3>Enhös</h3><p>Editorial display serif. Light 300, Regular 400, Medium 500 and Italic. High stroke contrast, fine flat serifs, ball terminals.</p></div>
+      <div class="card sans"><h3>Enhös Sans</h3><p>Neo-grotesque text face. Regular 400, Medium 500, Bold 700, Black 900 and Italic. Smooth curved bowls, flat terminals.</p></div>
       <div class="card mono"><h3>Enhös Mono</h3><p>Fixed 600-unit advance for code and tables.</p></div>
     </div>
   </section>
 
   <section id="glyphs">
-    <h2>Glyph set (v0.1)</h2>
+    <h2>Glyph set — Enhös Light</h2>
     <div class="glyphs" id="glyphwall"></div>
   </section>
 

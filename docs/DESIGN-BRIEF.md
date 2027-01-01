@@ -1,56 +1,76 @@
-# Enhös — Design Brief v1.0
+# Enhös — Design Brief v2.0 (supersedes v1.0)
 
 **Type family:** Enhös (original work; © Peter Archibong)
-**Classification:** Neo-grotesque sans, engineered for text and interface use
-**Family scope:** Variable Roman (wght 200–900), Variable Italic (wght 200–900), Enhös Mono 400
+**Classification:** Transitional / editorial display **serif** — high stroke contrast, bracketed serifs, ball terminals
+**Family scope:** Roman (Regular 400, Medium 500, Semibold 600), Italic, Mono 400
 
-## 1. Proportions & Anatomy
-- UPM 1000
-- Cap height 720 (72% of em) — slightly taller caps than average for a confident text voice
-- x-height 540 (54% of em) — generous, interface-first, keeps small sizes open
-- Ascender 800, Descender −250 — deep descenders give the italic and lowercase tail glyphs room
-- Bowl counter width: ~58% of stem-to-stem gap at 400; counters stay optically even, not mathematically even
-- Diagonals (A, V, W, k, x, y) thinned ~7% vs vertical stems to correct optical weight
+> v1.0 described a neo-grotesque sans. That did not match the target: the reference
+> look (financial editorial headline, large sizes) is a high-contrast serif. v2.0
+> corrects the direction. Original outlines only — nothing copied from any font.
 
-## 2. Stroke Weight & Contrast
-- Contrast ratio (thinnest bowl stroke / stem) ≈ 1 : 1.45 at Regular
-- Weight axis curve: light weights lose less stem than they gain counter (flatter curve at the light end), heavy weights gain more stem and less counter (steeper at the heavy end) — prevents hairline collapse and ink-blob heavy ends
-- Horizontal bars thinned ~88% of vertical stems
-- Terminals: flat, horizontal-cut with a 4-unit shear on lowercase; vertical terminals blunt-cut
+## 1. Target look (what v2.0 must achieve)
+- **Category:** serif, not sans. Visible bracketed/slab serifs on stems and arms.
+- **Contrast:** high. Stems thick, horizontals/hairlines thin (~1 : 2.6 at Regular),
+  thinnest at hairlines, curved bowls modulated (thick sides, thin top/bottom).
+- **Terminals:** ball terminals on `c`, `s`, `a`, `r`, `f`, `y`, `C`, `S`, `G`; pointed
+  or sheared ends on diagonals (`v`, `w`, `y`, `A`, `V`, `W`).
+- **Colour:** editorial warmth — slightly condensed proportions, generous x-height
+  relative to cap, open counters, large display sizes first, text sizes legible.
 
-## 3. Structural Classification & Terminals
-- Neo-grotesque skeleton: closed apertures on c/e/s, single-storey a (default) with ss01 double-storey, single-storey g (default) with ss02 double-storey
-- Junctions: low-branching on n/m/u/r (branch sits just above baseline third), tight and sturdy at heavy weights
-- G: open spur, no crossbar curl; R: straight leg, no kick; a: compact bowl, minimal top overlap
+## 2. Proportions & Anatomy
+| Parameter | Value |
+|---|---|
+| UPM | 1000 |
+| Cap height | 700 |
+| x-height | 490 |
+| Ascender | 760 |
+| Descender | −220 |
+| Overshoot (round) | 12 / 14 |
+| Stem (Regular) | 78 |
+| Hairline / thin stroke | 28 (≈ 0.36 stem) |
+| Serif thickness | 22 |
+| Serif extension | 42 each side of stem |
 
-## 4. Custom Quirks & Differentiators (Enhös-only)
-- **Q tail:** detached-look tail exiting from the bowl's lower-right at a 40° angle
-- **t:** short, flat crossbar angled 2° upward, stem terminates blunt at x-height
-- **y:** straight tail, no curl
-- **1:** flat flag with full base serif-bar; **7:** optional ss03 slab crossbar (roadmap)
-- **Ø/ø:** slash passing through the bowl center at a 12° overshoot (roadmap, extended Latin)
-- Figures: lining by default; `tnum` tabular widths; `zero` slashed zero (roadmap for v0.2)
-- Rhythm: slightly tight sidebearings on straight-sided glyphs (H, I, n, u), generous on round glyphs — even typographic colour at paragraph scale
-- Ligatures: fi, fl, ffi, ffl (`liga`)
+- Diagonal thick strokes ≈ 0.95 × stem; diagonal thin strokes ≈ hairline × 1.05.
+- Curved bowls: thick at 3/9 o'clock, thin at 12/6 o'clock.
+- Brackets: serifs join stems with small concave fillets (approximated by short
+  curves at large sizes, rectangular at small sizes).
 
-## 5. Mono 400 (Enhös Mono)
-- Fixed advance 600/1000em
-- x-height matched to Roman 400 (540); stems +2 units to survive low-DPI code editors
-- Clear 0/O, 1/l/I disambiguation; slashed zero default in Mono
+## 3. Structural classification
+- Transitional-to-didone axis: moderate stroke modulation, moderate serif
+  bracketing (not hairline-thin didone, not slab).
+- Axis: vertical stress.
+- Terminals: ball terminals where the stroke ends freely (c, s, a, r, f, y);
+  hook terminals on `t`, `j`.
+- Serif logic: stems get top+bottom serifs; arms get vertical end serifs;
+  ascenders/descenders shortened serifs; round letters serifless.
 
-## 6. Metrics (deltas vs reference category norms)
-| Parameter | Enhös | Rationale |
-|---|---|---|
-| UPM | 1000 | industry standard tooling |
-| Cap | 720 | taller voice, better UI pairing |
-| x-height | 540 | small-size legibility |
-| Asc/Desc | 800 / −250 | no clipping with line-gap 0 |
-| Default spacing | tight straights, open rounds | even colour |
+## 4. Custom quirks (Enhös-only)
+- **Ball terminals** slightly oversized (radius ≈ 0.42 × stem) and pulled 10 units
+  outward for extra sparkle at display sizes.
+- **`g`** single-bowl with ear ball, shallow descender loop.
+- **`y`** descender ends in a ball, not a point.
+- **`Q`** tail crosses the bowl and ends in a small ball.
+- Figures: lining by default, slightly narrow; `1` with full base serif + flag.
+- **Mono 400:** same skeleton, hairlines raised to ~0.42 × stem for low-dpi code.
 
-## 7. Features (v1 target)
-`liga`, `calt` (roadmap), `ccmp`, `tnum`, `case`, `ordn`, `sups`, `ss01`, `ss02`, `zero` (v0.2), `locl` (roadmap)
+## 5. Styles (v0.3 build — three-family system)
 
-## 8. Roadmap
-- v0.1: Basic Latin glyph set, 3 masters (200/400/900) → variable Roman + Italic (parametric slant), Mono 400, liga/tnum/kern basics
-- v0.2: Latin Extended-A, slashed zero, ordn/sups, full class kerning
-- v0.3: cursive italic masters (true drawn, not slanted), Arabic (stretch)
+Reference audit of griffin.com shows the site sets three faces: an editorial display
+serif for headlines (light weight), a neo-grotesque variable sans for interface/body,
+and a mono for code. Enhös mirrors that hierarchy with original designs:
+
+- **Enhös** (editorial serif): Light 300, Regular 400, Medium 500, Italic 400
+- **Enhös Sans** (neo-grotesque): Regular 400, Medium 500, Bold 700, Black 900, Italic 400
+- **Enhös Mono**: Regular 400 (fixed 600-unit advance)
+
+Variable `wght` axis remains planned.
+
+## 6. Features (target, roadmap unchanged)
+`liga`, `tnum`, `case`, `zero`, `ss01`/`ss02`; kerning, extended Latin, hinting later.
+
+## 7. Acceptance for this build
+- A rendered specimen at display sizes reads immediately as the screenshot's
+  category: high-contrast serif with ball terminals and bracketed serifs.
+- Full Basic Latin A–Z/a–z/0–9 + punctuation present in every style.
+- Fonts load as TTF/WOFF2; site updated; pushed.

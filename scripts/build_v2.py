@@ -618,10 +618,11 @@ def build_style(family, style, weight, out_name, w=None, slant=0.0, mono=None):
     metrics = {n: (600 if mono else ADV.get(n, 500), 40) for n in order}
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=ASC, descent=DESC)
+    psm = family.replace("\u00f6", "o").replace(" ", "")
     fb.setupNameTable({
         "familyName": family, "styleName": style,
         "uniqueFontIdentifier": f"{family} {style} 1.0",
-        "fullName": f"{family} {style}", "psName": f"Enhos-{style}",
+        "fullName": f"{family} {style}", "psName": f"{psm}-{style}",
         "version": "Version 1.0",
         "copyright": "Copyright 2027 Peter Archibong. All rights reserved.",
     })
@@ -629,7 +630,7 @@ def build_style(family, style, weight, out_name, w=None, slant=0.0, mono=None):
     nm.names = []
     for nid, val in ((1, family), (2, style), (3, f"{family}:2027:{style}"),
                      (4, f"{family} {style}"), (5, "Version 1.0"),
-                     (6, f"Enhos-{style}"), (0, "Copyright 2027 Peter Archibong. All rights reserved.")):
+                     (6, f"{psm}-{style}"), (0, "Copyright 2027 Peter Archibong. All rights reserved.")):
         nm.setName(val, nid, 3, 1, 0x0409)
         try:
             nm.setName(val, nid, 1, 0, 0)
@@ -647,9 +648,9 @@ def build_style(family, style, weight, out_name, w=None, slant=0.0, mono=None):
 
 
 if __name__ == "__main__":
-    print(build_style("Enhös", "Regular", 400, "Enhos-Regular.ttf"))
-    print(build_style("Enhös", "Medium", 500, "Enhos-Medium.ttf"))
-    print(build_style("Enhös", "Bold", 700, "Enhos-Bold.ttf"))
-    print(build_style("Enhös", "Black", 900, "Enhos-Black.ttf"))
-    print(build_style("Enhös", "Italic", 400, "Enhos-Italic.ttf", slant=0.21))
-    print(build_style("Enhös Mono", "Regular", 400, "EnhosMono-Regular.ttf", w=88, mono=True))
+    print(build_style("Enh\u00f6s Sans", "Regular", 400, "EnhosSans-Regular.ttf"))
+    print(build_style("Enh\u00f6s Sans", "Medium", 500, "EnhosSans-Medium.ttf"))
+    print(build_style("Enh\u00f6s Sans", "Bold", 700, "EnhosSans-Bold.ttf"))
+    print(build_style("Enh\u00f6s Sans", "Black", 900, "EnhosSans-Black.ttf"))
+    print(build_style("Enh\u00f6s Sans", "Italic", 400, "EnhosSans-Italic.ttf", slant=0.21))
+    print(build_style("Enh\u00f6s Mono", "Regular", 400, "EnhosMono-Regular.ttf", w=88, mono=True))
