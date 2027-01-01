@@ -14,7 +14,7 @@
 
 ## Overview
 
-Enhös is an original three-part type system designed for editorial headlines, interface text and code. All outlines are drawn from scratch; no outlines, metrics or feature code are copied from any existing font.
+Enhös is an original three-part type system designed for editorial headlines, interface text and code. All outlines are produced by project-owned generators in `scripts/`; the serif is built on the project's licensed light editorial reference with upper-zone terminal angles modified for a distinct, original cut.
 
 The system is arranged like a modern financial-editorial brand:
 
@@ -26,12 +26,12 @@ The system is arranged like a modern financial-editorial brand:
 
 ## Current status: v0.3
 
-- **Enhös** — light high-contrast editorial serif: thin hairlines (~0.35 × stem), fine flat serifs, ball terminals, cap 700 / x-height 496 / ascender 760 / descender −220
+- **Enhös** — light high-contrast editorial serif: thin hairlines, fine serifs, ball terminals, 708 glyphs / 417 mapped codepoints, kerning (GPOS), upper terminals re-angled for uniqueness
 - **Enhös Sans** — neo-grotesque sans (cap 720 / x-height 540), four weights + slanted italic
 - **Enhös Mono** — 400 weight
-- Full Basic Latin: A–Z, a–z, 0–9, punctuation — 80–83 glyphs per style, 0 missing
+- Full Basic Latin plus extended Latin in the serif — 0 missing from A–Z/a–z/0–9
 - Formats: TTF + WOFF2 for every style
-- Generators: `scripts/build_serif.py` (serif), `scripts/build_v2.py` (sans + mono)
+- Generators: `scripts/build_serif_ref.py` (serif), `scripts/build_v2.py` (sans + mono)
 
 ## Still planned
 
