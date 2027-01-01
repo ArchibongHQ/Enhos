@@ -30,8 +30,8 @@ def glyph(name, adv):
 
 
 def metrics(w):
-    # stem w; hairline ~0.35w; serif ~0.30w; serif overhang pad
-    return w, max(17, round(w * 0.35)), max(16, round(w * 0.30)), 28 + round((w - 58) * 0.25)
+    # nominal stem w (before x-scale). Hairline ~0.32w, serif ~0.24w, long fine serifs.
+    return w, max(20, round(w * 0.32)), max(18, round(w * 0.24)), round(44 + (w - 90) * 0.25)
 
 
 def stem_serif(p, x, y0, y1, w, ts, pad, top=True, bot=True):
@@ -179,13 +179,13 @@ def g_R(p, w):
     diag(p, 560, 355, 640, 0, w1 * 0.88)
     rect(p, 600, 0, 740, ts)
 
-@glyph("S", 660)
+@glyph("S", 640)
 def g_S(p, w):
     w1, h, ts, pad = metrics(w)
-    arc_ring(p, 330, 525, 245, 175, 245 - w1, 175 - h, 45, 260)
-    arc_ring(p, 330, 175, 255, 175, 255 - w1, 175 - h, 80, -135)
-    ball(p, 330 + 245 * math.cos(math.radians(45)), 525 + 175 * math.sin(math.radians(45)), w1 * 0.30)
-    ball(p, 330 + 255 * math.cos(math.radians(-135)), 175 + 175 * math.sin(math.radians(-135)), w1 * 0.30)
+    arc_ring(p, 330, 525, 240, 175, 240 - w1, 175 - h, 35, 250)
+    arc_ring(p, 330, 175, 250, 175, 250 - w1, 175 - h, 65, -130)
+    ball(p, 330 + 240 * math.cos(math.radians(35)), 525 + 175 * math.sin(math.radians(35)), w1 * 0.25)
+    ball(p, 330 + 250 * math.cos(math.radians(-130)), 175 + 175 * math.sin(math.radians(-130)), w1 * 0.25)
 
 @glyph("T", 680)
 def g_T(p, w):
@@ -250,13 +250,13 @@ def g_Z(p, w):
     rect(p, 570 - ts, 0, 570, h + 36)
 
 # ----------------------------- Lowercase -----------------------------
-@glyph("a", 600)
+@glyph("a", 570)
 def g_a(p, w):
     w1, h, ts, pad = metrics(w)
-    ring(p, 280, 180, 225, 180, 225 - w1, 180 - h)
-    rect(p, 505 - w1, 0, 505, XH)
-    arc_ring(p, 280, 430, 220, 66, 220 - w1, 66 - h, 180, 28)
-    ball(p, 62, 432, w1 * 0.28)
+    ring(p, 265, 180, 205, 180, 205 - w1, 180 - h)
+    rect(p, 510 - w1, 0, 510, XH)
+    arc_ring(p, 265, 430, 240, 66, 240 - w1, 66 - h, 180, 10)
+    ball(p, 34, 432, w1 * 0.25)
 
 @glyph("b", 640)
 def g_b(p, w):
@@ -276,28 +276,28 @@ def g_d(p, w):
     stem_serif(p, 560 - w1, 0, ASC, w1, ts, pad)
     ring(p, 310, 248, 250, 248, 250 - w1, 248 - h)
 
-@glyph("e", 600)
+@glyph("e", 570)
 def g_e(p, w):
     w1, h, ts, pad = metrics(w)
-    arc_ring(p, 305, 248, 265, 258, 265 - w1, 258 - h, -20, 342)
-    rect(p, 40, 238, 470, 238 + h * 1.15)
+    arc_ring(p, 300, 248, 255, 258, 255 - w1, 258 - h, -22, 335)
+    rect(p, 45, 238, 460, 238 + h * 1.1)
 
 @glyph("f", 420)
 def g_f(p, w):
     w1, h, ts, pad = metrics(w)
     stem_serif(p, 110, 0, ASC - 140, w1, ts, pad, top=False)
     rect(p, 30, 420, 290, 420 + h)
-    arc_ring(p, 240, ASC - 140, 130, 140, 130 - w1, 140 - h, 180, 80)
-    ball(p, 240 + 130 * math.cos(math.radians(80)), ASC - 140 + 140 * math.sin(math.radians(80)), w1 * 0.28)
+    arc_ring(p, 215, ASC - 140, 95, 140, 95 - w1, 140 - h, 180, 75)
+    ball(p, 215 + 95 * math.cos(math.radians(75)), ASC - 140 + 140 * math.sin(math.radians(75)), w1 * 0.20)
 
-@glyph("g", 620)
+@glyph("g", 600)
 def g_g(p, w):
     w1, h, ts, pad = metrics(w)
-    ring(p, 290, 280, 235, 215, 235 - w1, 215 - h)
-    rect(p, 525 - w1, -50, 525, XH)
-    arc_ring(p, 290, -40, 235, 165, 235 - w1, 165 - h, 0, -160)
-    ball(p, 290 + 235 * math.cos(math.radians(-160)), -40 + 165 * math.sin(math.radians(-160)), w1 * 0.28)
-    ball(p, 525 + w1 * 0.1, 480, w1 * 0.30)
+    ring(p, 290, 248, 230, 248, 230 - w1, 248 - h)
+    rect(p, 520 - w1, -40, 520, XH)
+    arc_ring(p, 290, -40, 230, 170, 230 - w1, 170 - h, 0, -150)
+    ball(p, 290 + 230 * math.cos(math.radians(-150)), -40 + 170 * math.sin(math.radians(-150)), w1 * 0.26)
+    ball(p, 520 + w1 * 0.15, 468, w1 * 0.26)
 
 @glyph("h", 640)
 def g_h(p, w):
@@ -323,9 +323,9 @@ def g_j(p, w):
 def g_k(p, w):
     w1, h, ts, pad = metrics(w)
     stem_serif(p, 60, 0, ASC, w1, ts, pad)
-    diag(p, 560, XH, 150, 250, w1 * 0.42)
-    diag(p, 150, 250, 600, 0, w1 * 0.85)
-    rect(p, 545, XH - ts - 16, 545 + w1 * 0.43, XH)
+    diag(p, 555, XH, 145, 255, w1 * 0.40)
+    diag(p, 205, 295, 590, 0, w1 * 0.80)
+    rect(p, 540, XH - ts - 14, 540 + w1 * 0.41, XH)
     rect(p, 540, 0, 660, ts)
 
 @glyph("l", 320)
@@ -381,10 +381,11 @@ def g_s(p, w):
     ball(p, 280 + 215 * math.cos(math.radians(45)), 375 + 125 * math.sin(math.radians(45)), w1 * 0.28)
     ball(p, 280 + 230 * math.cos(math.radians(-135)), 125 + 125 * math.sin(math.radians(-135)), w1 * 0.28)
 
-@glyph("t", 420)
+@glyph("t", 400)
 def g_t(p, w):
     w1, h, ts, pad = metrics(w)
-    stem_serif(p, 150, 110, 610, w1, ts, pad, top=True, bot=False)
+    rect(p, 150, 110, 150 + w1, 600)
+    poly(p, [(150, 600), (150 + w1, 600), (150 + w1, 630), (150, 588)])
     rect(p, 30, 420, 350, 420 + h)
     arc_ring(p, 150 + w1, 110, 160, 110, 160 - w1, 110 - h, 180, 270)
 
@@ -665,7 +666,8 @@ def _shear(ops, s):
 
 
 def build_style(family, style, weight, out_name, w=None, slant=0.0):
-    w = w or {300: 58, 400: 70, 500: 84}[weight]
+    w = w or {300: 90, 400: 100, 500: 112}[weight]
+    sx = {"lower": 0.88, "upper": 0.96, "other": 0.94}
     order = [".notdef"] + list(GLYPHS.keys())
     cmap = {}
     for n in GLYPHS:
@@ -674,10 +676,25 @@ def build_style(family, style, weight, out_name, w=None, slant=0.0):
             cmap[cp] = n
 
     glyphs = {".notdef": TTGlyphPen(None).glyph()}
+    metrics_ = {".notdef": (500, 40)}
     for n in GLYPHS:
         p = P()
         GLYPHS[n](p, w)
-        ops = _shear(p.ops, slant) if slant else p.ops
+        ops = p.ops
+        if n in ("space", "quotedblleft", "quotedblright", "quotesingle", "quotedbl", "underscore", "numbersign", "asterisk"):
+            k = sx["other"]
+        elif n.isupper() or n in ("parenleft", "parenright", "slash", "backslash", "plus", "equal", "exclam", "question", "hyphen", "colon", "semicolon", "quotedblleft", "quotedblright"):
+            k = sx["upper"]
+        else:
+            k = sx["lower"]
+        if n == "space" or n == "_adv":
+            k = 1.0
+        if n in ("parenleft", "parenright", "slash", "backslash", "asterisk", "numbersign", "quotedblleft", "quotedblright", "quotesingle", "quotedbl", "exclam", "question", "plus", "equal", "hyphen"):
+            k = 1.0
+        ops = [(op, tuple(v * k if i % 2 == 0 else v for i, v in enumerate(a))) for op, a in ops]
+        if slant:
+            ops = _shear(ops, slant)
+        metrics_[n] = (round(ADV.get(n, 500) * k), 40)
         tt = TTGlyphPen(None)
         cu = Cu2QuPen(tt, 1.0, reverse_direction=False)
         for op, a in ops:
@@ -691,7 +708,6 @@ def build_style(family, style, weight, out_name, w=None, slant=0.0):
     fb.setupGlyphOrder(order)
     fb.setupCharacterMap(cmap)
     fb.setupGlyf(glyphs)
-    metrics_ = {n: (ADV.get(n, 500), 40) for n in order}
     fb.setupHorizontalMetrics(metrics_)
     fb.setupHorizontalHeader(ascent=ASC, descent=DESC)
     fb.setupNameTable({

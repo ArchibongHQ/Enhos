@@ -547,6 +547,12 @@ def g_qdl(p, w, t):
 @_pt("quotedblright", 440)
 def g_qdr(p, w, t):
     poly(p, [(60, 700), (160, 700), (150, 560), (60, 580)]); poly(p, [(250, 700), (350, 700), (340, 560), (250, 580)])
+@_pt("quotesingle", 240)
+def g_qs(p, w, t):
+    poly(p, [(70, 700), (170, 700), (160, 560), (70, 580)])
+@_pt("quotedbl", 400)
+def g_qd(p, w, t):
+    poly(p, [(60, 700), (160, 700), (150, 560), (60, 580)]); poly(p, [(250, 700), (350, 700), (340, 560), (250, 580)])
 
 
 # ----------------------------------------------------------------------
@@ -558,6 +564,7 @@ AGL = {
     "slash": 0x2F, "backslash": 0x5C, "asterisk": 0x2A, "plus": 0x2B,
     "equal": 0x3D, "numbersign": 0x23, "parenleft": 0x28, "parenright": 0x29,
     "quotedblleft": 0x201C, "quotedblright": 0x201D,
+    "quotesingle": 0x27, "quotedbl": 0x22,
 }
 DIGITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 
