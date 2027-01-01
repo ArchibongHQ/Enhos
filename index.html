@@ -3,136 +3,312 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Enhös — Typeface Family</title>
-<style>
-  /* Enhös — editorial display serif */
-  @font-face{font-family:"Enhös";src:url("fonts/Enhos-Light.woff2") format("woff2"),url("fonts/Enhos-Light.ttf") format("truetype");font-weight:300;font-style:normal;font-display:swap}
-  @font-face{font-family:"Enhös";src:url("fonts/Enhos-Regular.woff2") format("woff2"),url("fonts/Enhos-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-  @font-face{font-family:"Enhös";src:url("fonts/Enhos-Medium.woff2") format("woff2"),url("fonts/Enhos-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
-  @font-face{font-family:"Enhös";src:url("fonts/Enhos-Italic.woff2") format("woff2"),url("fonts/Enhos-Italic.ttf") format("truetype");font-weight:300;font-style:italic;font-display:swap}
-  /* Enhös Sans — neo-grotesque text face */
-  @font-face{font-family:"Enhös Sans";src:url("fonts/EnhosSans-Regular.woff2") format("woff2"),url("fonts/EnhosSans-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-  @font-face{font-family:"Enhös Sans";src:url("fonts/EnhosSans-Medium.woff2") format("woff2"),url("fonts/EnhosSans-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
-  @font-face{font-family:"Enhös Sans";src:url("fonts/EnhosSans-Bold.woff2") format("woff2"),url("fonts/EnhosSans-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
-  @font-face{font-family:"Enhös Sans";src:url("fonts/EnhosSans-Black.woff2") format("woff2"),url("fonts/EnhosSans-Black.ttf") format("truetype");font-weight:900;font-style:normal;font-display:swap}
-  @font-face{font-family:"Enhös Sans";src:url("fonts/EnhosSans-Italic.woff2") format("woff2"),url("fonts/EnhosSans-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
-  /* Enhös Mono */
-  @font-face{font-family:"Enhös Mono";src:url("fonts/EnhosMono-Regular.woff2") format("woff2"),url("fonts/EnhosMono-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-  :root{--ink:#12110f;--paper:#f4f1ea;--muted:#6f6a60;--accent:#b3442a;--rule:#d8d2c4}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Enhös Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-  header.top{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--rule);font-size:14px;letter-spacing:.02em}
-  header.top strong{font-family:"Enhös",Georgia,serif;font-weight:400;font-size:22px;letter-spacing:0}
-  header.top nav a{color:var(--muted);text-decoration:none;margin-left:22px}
-  header.top nav a:hover{color:var(--ink)}
-  .hero{padding:96px 0 72px;border-bottom:1px solid var(--rule)}
-  .hero h1{font-family:"Enhös",Georgia,serif;font-weight:300;font-size:clamp(80px,16vw,220px);line-height:.92;letter-spacing:-.02em;margin:0}
-  .sample-dark{background:#0e0e0e;color:#f4f1ea;border-radius:18px;padding:64px 32px 58px;text-align:center;margin:0 0 36px}
-  .sample-dark p{font-family:"Enhös",Georgia,serif;font-weight:300;font-size:clamp(32px,4.8vw,60px);line-height:1.14;margin:0;letter-spacing:-.005em}
-  .hero .lede{font-family:"Enhös",Georgia,serif;font-weight:300;font-size:clamp(30px,4.6vw,58px);line-height:1.08;letter-spacing:-.005em;margin:22px 0 0;max-width:15ch}
-  .hero p{max-width:620px;font-size:18px;line-height:1.6;color:var(--muted);margin:28px 0 0}
-  .meta{display:flex;gap:36px;flex-wrap:wrap;margin-top:40px;font-size:13px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-  section{padding:72px 0;border-bottom:1px solid var(--rule)}
-  h2{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 36px}
-  .spec-serif{font-family:"Enhös",Georgia,serif;font-weight:300;font-size:clamp(32px,5vw,68px);line-height:1.05;letter-spacing:-.01em;margin:0}
-  .spec-serif.reg{font-weight:400;font-size:clamp(26px,3.6vw,48px);margin-top:22px}
-  .spec-serif.med{font-weight:500;font-size:clamp(24px,3.2vw,42px);margin-top:22px}
-  .spec-italic{font-family:"Enhös",Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(24px,3.4vw,44px);line-height:1.2;margin:24px 0 0}
-  .spec-sans{font-family:"Enhös Sans",system-ui,sans-serif;font-size:clamp(20px,2.4vw,30px);line-height:1.35;margin:36px 0 0}
-  .spec-sans.sm{font-size:17px;line-height:1.65;color:var(--muted);max-width:680px;margin-top:16px}
-  .spec-mono{font-family:"Enhös Mono",monospace;font-size:17px;line-height:1.7;background:#12110f;color:#f4f1ea;border-radius:12px;padding:28px 32px;margin:32px 0 0;overflow-x:auto}
-  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
-  .card{border:1px solid var(--rule);border-radius:12px;padding:26px 26px 22px;background:#faf8f3}
-  .card h3{margin:0 0 10px;font-family:"Enhös",Georgia,serif;font-weight:400;font-size:28px;line-height:1.1}
-  .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
-  .card.sans h3{font-family:"Enhös Sans",system-ui,sans-serif;font-weight:500;font-size:24px}
-  .card.italic h3{font-style:italic}
-  .card.mono h3{font-family:"Enhös Mono",monospace;font-size:21px}
-  .glyphs{display:flex;flex-wrap:wrap;gap:8px}
-  .glyphs span{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:52px;border:1px solid var(--rule);border-radius:8px;font-family:"Enhös",Georgia,serif;font-weight:300;font-size:28px;background:#faf8f3}
-  .lic{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
-  .lic p{color:var(--muted);font-size:15px;line-height:1.65;margin:0 0 14px}
-  .lic ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;line-height:1.9}
-  .btn{display:inline-block;margin-top:16px;background:var(--ink);color:var(--paper);text-decoration:none;padding:13px 22px;border-radius:999px;font-size:14px;letter-spacing:.02em}
-  .btn:hover{background:var(--accent)}
-  footer{padding:36px 0 56px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-  footer a{color:var(--muted)}
-  @media(max-width:720px){.lic{grid-template-columns:1fr}}
-</style>
+<title>Enhös fonts · Enhös Type Foundry</title>
+<meta name="description" content="Enhös is a three-part type system: a light editorial serif, a neo-grotesque sans and a mono. Test the styles, inspect the glyphs and explore the OpenType features.">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="fonts/Enhos-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/EnhosSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <strong>Enhös</strong>
-    <nav><a href="#specimen">Specimen</a><a href="#family">Family</a><a href="#glyphs">Glyphs</a><a href="#license">Licence</a></nav>
-  </header>
+<body id="top">
+<a class="sr" href="#main">Skip to content</a>
 
-  <div class="hero">
-    <h1>Enhös</h1>
-    <p class="lede">Light serif for headlines. Quiet sans for text. Mono for code.</p>
-    <p>An original three-part type system designed by Peter Archibong: Enhös, a high-contrast editorial serif; Enhös Sans, a neo-grotesque text face; and Enhös Mono. Every outline drawn from scratch.</p>
-    <div class="meta">
-      <span>Editorial serif</span><span>Serif · Sans · Mono</span><span>UPM 1000</span><span>v0.3</span>
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="nav-l">
+    <a class="nav-brand" href="#top">Enhös Type Foundry</a>
+    <a class="nav-item" href="#styles">Fonts</a>
+    <a class="nav-item" href="#information">Enhös Family</a>
+    <a class="nav-item" href="#specimens">Enhös <span class="nav-caret">▼</span></a>
+  </div>
+  <div class="nav-r">
+    <a class="nav-item nav-select" href="#styles">Select <span class="updown">⭥</span></a>
+    <button class="nav-item nav-theme" id="themeBtn" type="button" aria-label="Toggle light and dark appearance" title="Toggle appearance"></button>
+    <a class="nav-item nav-download" href="Enhos-Trial.zip" download>Download test fonts</a>
+    <a class="nav-buy" href="docs/EULA.md">Buy fonts</a>
+    <button class="nav-burger nav-item" id="burgerBtn" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</nav>
+<div class="nav-menu" id="navMenu">
+  <a href="#information">Information <span>About the family</span></a>
+  <a href="#styles">Styles <span>10 styles</span></a>
+  <a href="#specimens">Specimens <span>Type tester</span></a>
+  <a href="#open-type">OpenType features <span>22 features</span></a>
+  <a href="#glyphs">Glyphs <span>708 glyphs</span></a>
+  <a href="#in-use">In use <span>Selected work</span></a>
+  <a href="Enhos-Trial.zip" download>Download test fonts</a>
+  <a href="docs/EULA.md">Buy fonts / Licence</a>
+</div>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<div class="hero page">
+  <h1 class="hero-word" aria-label="Enhös">Enhös<span class="dot">.</span></h1>
+  <div class="hero-aside"><b>Three families, ten styles</b>Editorial serif · Neo-grotesque sans · Mono<br>Version 1.0 — 2027</div>
+</div>
+
+<!-- ============ INFORMATION ============ -->
+<section id="information" class="sec grid page" aria-labelledby="h-info">
+  <h2 class="sec-title" id="h-info">Information</h2>
+  <div class="intro" id="intro">
+    <p>Enhös is a three-part type system for editorial headlines, interface text and code. A light, high-contrast serif carries the voice; a neo-grotesque sans handles the reading; a mono keeps figures and code in line. Three families, one grid.</p>
+    <div class="more">
+      <p>Enhös began with a simple brief: set a financial headline so it lands like a magazine cover, then let the rest of the page get out of its way. The serif borrows the sturdy stems, fine hairlines and long serifs of editorial display type. Enhös Sans answers with open counters and a generous x-height for dense interfaces. Enhös Mono fixes every character to one advance for tables, data and code.</p>
+      <p style="margin-top:1em">Ten styles ship as static TTF and WOFF2 files. The serif holds 708 glyphs, Latin Extended coverage and kerning; the sans and mono cover Basic Latin. All three are designed by Peter Archibong and licensed for commercial use. <a href="docs/DESIGN-BRIEF.md" style="border-bottom:1px solid var(--line)">Read the design brief →</a></p>
     </div>
   </div>
+  <button class="line-link" id="continueBtn" type="button" aria-expanded="false" style="justify-self:start;grid-column:3/-1">Continue reading <i>→</i></button>
 
-  <section id="specimen">
-    <h2>Specimen</h2>
-    <div class="sample-dark">
-      <p>Set with intent and built to last,<br>on one steady grid for<br>every size of idea.</p>
-    </div>
-    <p class="spec-serif">Quietly ambitious, precisely set.</p>
-    <p class="spec-serif reg">Enhös Light and Regular for editorial display.</p>
-    <p class="spec-serif med">Medium for emphasis at headline sizes.</p>
-    <p class="spec-italic">Italic — the same voice, leaning forward.</p>
-    <p class="spec-sans">Enhös Sans — Regular, Medium, Bold, Black for interface and body text. Sphinx of black quartz, 0123456789.</p>
-    <p class="spec-sans sm">The sans companion carries text and interface copy: open counters, a generous x-height and low stroke contrast keep long passages calm at 14–18px while holding their own beside the serif at display sizes.</p>
-    <pre class="spec-mono">const enhos = { serif: 300, sans: 400, mono: 400 }; // code, tables, figures</pre>
-  </section>
-
-  <section id="family">
-    <h2>Family</h2>
-    <div class="cols">
-      <div class="card"><h3>Enhös</h3><p>Editorial display serif. Light 300, Regular 400, Medium 500 and Italic. High stroke contrast, fine flat serifs, ball terminals.</p></div>
-      <div class="card sans"><h3>Enhös Sans</h3><p>Neo-grotesque text face. Regular 400, Medium 500, Bold 700, Black 900 and Italic. Smooth curved bowls, flat terminals.</p></div>
-      <div class="card mono"><h3>Enhös Mono</h3><p>Fixed 600-unit advance for code and tables.</p></div>
-    </div>
-  </section>
-
-  <section id="glyphs">
-    <h2>Glyph set — Enhös Light</h2>
-    <div class="glyphs" id="glyphwall"></div>
-  </section>
-
-  <section id="license">
-    <h2>Licence</h2>
-    <div class="lic">
-      <div>
-        <p>Enhös is a <strong>paid commercial typeface</strong>. The full family is licensed per organisation, not given away. It is not on Google Fonts.</p>
-        <p>Trial files are for evaluation only. Full terms: <a href="docs/EULA.md">EULA</a>.</p>
-        <a class="btn" href="docs/EULA.md">Read the EULA</a>
+  <div class="info-extra" style="grid-column:3 / span 8">
+    <div class="acc" id="acc">
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false"><span class="tri">▶</span> Credits &amp; awards</button>
+        <div class="acc-panel">
+          <dl class="kv">
+            <dt>Design</dt><dd>Peter Archibong</dd>
+            <dt>Engineering</dt><dd>Peter Archibong</dd>
+            <dt>Release</dt><dd>2027 · version 1.0</dd>
+            <dt>Classification</dt><dd>Serif: Editorial · Sans: Lineal / Neo-grotesque · Mono: Lineal / Monospaced</dd>
+            <dt>Awards</dt><dd>None to date — first release.</dd>
+          </dl>
+        </div>
       </div>
-      <ul>
-        <li>Perpetual, one-off licence</li>
-        <li>Desktop / Web / App / Broadcast tiers</li>
-        <li>Trial fonts: evaluation only, no commercial output</li>
-        <li>© 2027 Peter Archibong</li>
-      </ul>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false"><span class="tri">▶</span> Technical details</button>
+        <div class="acc-panel">
+          <dl class="kv">
+            <dt>Release date</dt><dd>2027</dd>
+            <dt>Current version</dt><dd>1.0</dd>
+            <dt>Font formats</dt><dd>TTF · Desktop and app <small>WOFF2 · Web</small></dd>
+            <dt>OpenType features</dt><dd><span class="tag">aalt</span><span class="tag">c2sc</span><span class="tag">case</span><span class="tag">dlig</span><span class="tag">dnom</span><span class="tag">frac</span><span class="tag">liga</span><span class="tag">lnum</span><span class="tag">locl</span><span class="tag">numr</span><span class="tag">onum</span><span class="tag">ordn</span><span class="tag">ornm</span><span class="tag">pnum</span><span class="tag">sinf</span><span class="tag">smcp</span><span class="tag">ss01</span><span class="tag">sups</span><span class="tag">tnum</span><span class="tag">zero</span> <small>serif styles</small></dd>
+            <dt>Glyph count</dt><dd>708 per serif style · 83 per sans and mono style</dd>
+            <dt>Font styles</dt><dd>10 — 4 serif, 5 sans, 1 mono</dd>
+            <dt>Kerning</dt><dd>Yes, OpenType GPOS <small>serif styles</small></dd>
+            <dt>Hinting</dt><dd>Unhinted TrueType, web-optimised</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false"><span class="tri">▶</span> Variable font axes</button>
+        <div class="acc-panel">
+          <p style="margin:0;max-width:640px">No variable font axes. Version 1.0 ships ten static styles across three families: Enhös Light 300, Regular 400, Medium 500 and Light Italic 300; Enhös Sans Regular 400, Medium 500, Bold 700, Black 900 and Italic 400; Enhös Mono Regular 400. Each static style uses the same grid and metrics as its siblings, so mixing weights never shifts the page.</p>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false"><span class="tri">▶</span> Language support</button>
+        <div class="acc-panel">
+          <p style="margin:0 0 10px;color:var(--fg)">Enhös (serif) — 417 mapped characters, Latin script</p>
+          <p style="margin:0 0 14px;max-width:640px">Basic Latin · Latin-1 Supplement · Latin Extended-A · Latin Extended-B (partial) · Spacing Modifier Letters · General Punctuation · Superscripts and Subscripts · Letterlike Symbols · Math Operators</p>
+          <div class="lang-grid">
+            <span>Afrikaans</span><span>Albanian</span><span>Asturian</span><span>Basque</span><span>Bislama</span><span>Breton</span><span>Catalan</span><span>Croatian</span><span>Czech</span><span>Danish</span><span>Dutch</span><span>English</span><span>Estonian</span><span>Faroese</span><span>Finnish</span><span>French</span><span>Galician</span><span>German</span><span>Hungarian</span><span>Icelandic</span><span>Indonesian</span><span>Irish</span><span>Italian</span><span>Latvian</span><span>Lithuanian</span><span>Luxembourgish</span><span>Malagasy</span><span>Malay</span><span>Maltese</span><span>Norwegian</span><span>Occitan</span><span>Polish</span><span>Portuguese</span><span>Romanian</span><span>Romansh</span><span>Serbian (Latin)</span><span>Slovak</span><span>Slovenian</span><span>Spanish</span><span>Swahili</span><span>Swedish</span><span>Tagalog</span><span>Turkish</span><span>Turkmen</span><span>Uzbek (Latin)</span><span>Welsh</span><span>Zulu</span>
+          </div>
+          <p style="margin:16px 0 0">Enhös Sans and Enhös Mono cover Basic Latin (A–Z, a–z, 0–9, standard punctuation and symbols).</p>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false"><span class="tri">▶</span> Web font file sizes</button>
+        <div class="acc-panel">
+          <div class="size-table" aria-label="Web font file sizes">
+            <span class="h">Font name</span><span class="h">Size</span><span class="h">Font name</span><span class="h">Size</span>
+            <span>Enhös Light 300</span><span>32 kb</span><span>Enhös Sans Medium 500</span><span>4 kb</span>
+            <span>Enhös Light Italic 300</span><span>33 kb</span><span>Enhös Sans Bold 700</span><span>4 kb</span>
+            <span>Enhös Regular 400</span><span>34 kb</span><span>Enhös Sans Black 900</span><span>4 kb</span>
+            <span>Enhös Medium 500</span><span>36 kb</span><span>Enhös Sans Italic 400</span><span>4 kb</span>
+            <span>Enhös Sans Regular 400</span><span>4 kb</span><span>Enhös Mono Regular 400</span><span>4 kb</span>
+          </div>
+          <p style="margin:14px 0 0;color:var(--mix4)">WOFF2, Brotli-compressed, one file per static style. Values rounded to the nearest kilobyte.</p>
+        </div>
+      </div>
     </div>
-  </section>
+    <div class="btn-row">
+      <a class="btn" href="Enhos-Trial.zip" download>Download test fonts <i>→</i></a>
+      <a class="btn" href="docs/Enhos-Specimen.pdf" target="_blank" rel="noopener">Download PDF specimen <i>⤓</i></a>
+      <a class="btn" href="#glyphs">See all glyphs <i>↓</i></a>
+      <a class="btn" href="#open-type">See all OpenType features <i>↓</i></a>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    <span>© 2027 Peter Archibong. Enhös is an original typeface.</span>
-    <span><a href="docs/DESIGN-BRIEF.md">Design brief</a> · <a href="NOTICE.md">Notices</a></span>
-  </footer>
-</div>
-<script>
-  var s = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,-!?:;/\\)(*+=#";
-  var w = document.getElementById("glyphwall");
-  for (var i = 0; i < s.length; i++) {
-    var e = document.createElement("span"); e.textContent = s[i]; w.appendChild(e);
-  }
-</script>
+<!-- ============ STYLES ============ -->
+<section id="styles" class="sec grid page" aria-labelledby="h-styles">
+  <h2 class="sec-title" id="h-styles">10 styles</h2>
+  <div class="sec-body">
+    <div class="styles-list" id="stylesList"></div>
+  </div>
+</section>
+
+<!-- ============ SPECIMENS ============ -->
+<section id="specimens" class="sec grid page" aria-labelledby="h-spec">
+  <h2 class="sec-title" id="h-spec">Specimens</h2>
+  <div class="sec-body wide">
+    <p class="specimen-note">Every style is set live in the browser. Choose a style from the menu in each panel, drag the size and letter-spacing sliders, or click the words and type your own.</p>
+    <div class="specimens" id="specimensList"></div>
+    <div class="specimen-sub" id="multiHead">Long-form text — four voices at reading size</div>
+    <div class="multi-grid" id="multiList"></div>
+  </div>
+</section>
+
+<!-- ============ OPENTYPE ============ -->
+<section id="open-type" class="sec grid page" aria-labelledby="h-ot">
+  <h2 class="sec-title" id="h-ot">OpenType features</h2>
+  <div class="sec-body wide">
+    <div class="ot-wrap">
+      <div class="ot-left">
+        <div class="ot-controls">
+          <button class="ot-select" id="otSelect" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="otSelectLabel">Standard ligatures</span><span style="font-size:9px">▼</span></button>
+          <span class="ot-pill" id="otTag">liga</span>
+          <label class="sw on" id="otSwitch" title="Toggle feature"><span class="sw-track" aria-hidden="true"></span><span class="sw-state" id="otState">On</span><span class="sr">Toggle feature</span></label>
+        </div>
+        <p class="ot-desc" id="otDesc"></p>
+        <p class="ot-avail" id="otAvail">Available in all Enhös serif styles.</p>
+      </div>
+      <div class="ot-right">
+        <div class="ot-tabs" role="tablist" aria-label="Feature details">
+          <button class="ot-tab active" role="tab" type="button" data-tab="example" aria-selected="true">Example</button>
+          <button class="ot-tab" role="tab" type="button" data-tab="glyphs" aria-selected="false">All glyphs</button>
+          <button class="ot-tab" role="tab" type="button" data-tab="css" aria-selected="false">CSS</button>
+          <button class="ot-tab" role="tab" type="button" data-tab="apps" aria-selected="false">App support</button>
+        </div>
+        <div class="ot-panel active" data-panel="example">
+          <div class="ot-example on" id="otExample" aria-live="polite"></div>
+        </div>
+        <div class="ot-panel" data-panel="glyphs">
+          <div class="ot-glyphwall" id="otGlyphwall"></div>
+        </div>
+        <div class="ot-panel" data-panel="css">
+          <pre class="ot-pre" id="otCss"></pre>
+          <p class="ot-note">Add this declaration to the selector that sets your text. The feature is applied by the browser's shaping engine; no extra files are needed beyond the WOFF2 already loaded on the page.</p>
+        </div>
+        <div class="ot-panel" data-panel="apps">
+          <table class="ot-table" aria-label="Application support">
+            <thead><tr><th>App</th><th>Support</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Browsers</td><td class="yes">Yes</td><td>Chrome, Edge, Firefox and Safari enable this feature from <code>font-feature-settings</code> or the CSS panel above.</td></tr>
+              <tr><td>Figma</td><td class="yes">Yes</td><td>Available from the Advanced type settings panel (Type settings → Details).</td></tr>
+              <tr><td>InDesign</td><td class="yes">Yes</td><td>Shown in the OpenType flyout for the selected text.</td></tr>
+              <tr><td>Illustrator</td><td class="yes">Yes</td><td>OpenType panel; features available in all Enhös serif styles.</td></tr>
+              <tr><td>Word / Office</td><td class="no">Partial</td><td>Only common features (standard ligatures) are exposed in the UI.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GLYPHS ============ -->
+<section id="glyphs" class="sec grid page" aria-labelledby="h-glyphs">
+  <h2 class="sec-title" id="h-glyphs">Glyphs</h2>
+  <div class="sec-body wide">
+    <div class="gi">
+      <div class="gi-view">
+        <div class="gi-tools">
+          <button class="loz" id="giStyle" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="giStyleLabel">Light</span><span style="font-size:9px">▼</span></button>
+          <label class="sw" id="giOutline" title="Show glyph outlines"><span class="sw-track" aria-hidden="true"></span><span>Show outlines</span><span class="sr">Toggle outlines</span></label>
+          <div class="codepoints"><span class="loz" id="giCode">U+0041</span><span class="loz" id="giChar">A</span></div>
+        </div>
+        <div class="gi-stage" id="giStage">
+          <svg viewBox="0 0 840 660" role="img" aria-label="Selected glyph with metric guides" id="giSvg">
+            <g id="giGuides"></g>
+            <text class="gtext" id="giText" x="420" y="512" text-anchor="middle">A</text>
+          </svg>
+        </div>
+        <div class="gi-meta"><span id="giName">A · uppercase</span><span id="giAdv">Advance 790</span></div>
+      </div>
+      <div class="gi-list" id="giList" aria-label="Glyph list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IN USE ============ -->
+<section id="in-use" class="sec grid page" aria-labelledby="h-use">
+  <h2 class="sec-title" id="h-use">Enhös in use</h2>
+  <div class="sec-body wide">
+    <div class="inuse" id="inuse"></div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer page" id="footer">
+  <a class="f-col f-brand" href="#top" aria-label="Enhös Type Foundry — back to top">Enhös</a>
+  <div class="f-col f-news-title">Get news about our fonts</div>
+  <div class="f-col f-news">
+    <form id="subForm" novalidate>
+      <label class="sr" for="subEmail">Email address</label>
+      <input id="subEmail" name="email" type="email" autocomplete="email" placeholder="Email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="msg" id="subMsg" aria-live="polite"></div>
+  </div>
+
+  <div class="f-col f-fonts">
+    <div class="f-heading">Fonts</div>
+    <ul class="f-list">
+      <li><a href="#specimens" data-spc="light">Enhös Light</a></li>
+      <li><a href="#specimens" data-spc="light-italic">Enhös Light Italic</a></li>
+      <li><a href="#specimens" data-spc="regular">Enhös Regular</a></li>
+      <li><a href="#specimens" data-spc="medium">Enhös Medium</a></li>
+      <li><a href="#specimens" data-spc="sans-regular">Enhös Sans Regular</a></li>
+      <li><a href="#specimens" data-spc="sans-italic">Enhös Sans Italic</a></li>
+      <li><a href="#specimens" data-spc="sans-medium">Enhös Sans Medium</a></li>
+      <li><a href="#specimens" data-spc="sans-bold">Enhös Sans Bold</a></li>
+      <li><a href="#specimens" data-spc="sans-black">Enhös Sans Black</a></li>
+      <li><a href="#specimens" data-spc="mono-regular">Enhös Mono Regular</a></li>
+    </ul>
+    <br>
+    <a href="Enhos-Trial.zip" download>Download test fonts →</a>
+  </div>
+
+  <div class="f-col f-res">
+    <div class="f-heading">Resources</div>
+    <ul class="f-list">
+      <li><a href="docs/DESIGN-BRIEF.md">Design brief</a></li>
+      <li><a href="docs/EULA.md">Licence</a></li>
+      <li><a href="LICENSE.md">Licence summary</a></li>
+      <li><a href="NOTICE.md">Notices</a></li>
+      <li><a href="docs/Enhos-Specimen.pdf" target="_blank" rel="noopener">PDF specimen</a></li>
+      <li><a href="#open-type">OpenType features</a></li>
+      <li><a href="#glyphs">Glyph inspector</a></li>
+    </ul>
+  </div>
+
+  <div class="f-col f-info">
+    <div class="f-heading">Information</div>
+    <ul class="f-list">
+      <li><a href="#information">About Enhös</a></li>
+      <li><a href="#styles">Styles</a></li>
+      <li><a href="#specimens">Specimens</a></li>
+      <li><a href="#in-use">In use</a></li>
+      <li><a href="https://github.com/ArchibongHQ/Enhos">Repository</a></li>
+    </ul>
+  </div>
+
+  <div class="f-col f-support">
+    <div class="f-heading">Support</div>
+    <ul class="f-list">
+      <li><a href="https://github.com/ArchibongHQ/Enhos/issues">Contact</a></li>
+      <li><a href="docs/EULA.md">Font licences</a></li>
+      <li><a href="docs/EULA.md">Trial fonts</a></li>
+      <li><a href="#information">Technical details</a></li>
+      <li><a href="#top">Back to top ↑</a></li>
+    </ul>
+  </div>
+
+  <div class="f-col f-top"><a href="#top">Back to top ↑</a></div>
+  <div class="f-col f-bottom-brand">Enhös</div>
+  <div class="f-col f-copy">Copyright © 2027 Peter Archibong. All rights reserved.</div>
+  <div class="f-col f-build" id="buildTime">Site build 1 January 2027</div>
+  <div class="f-col f-icons">
+    <a href="https://github.com/ArchibongHQ/Enhos" aria-label="GitHub" title="GitHub">Gh</a>
+    <a href="https://github.com/ArchibongHQ/Enhos/blob/main/README.md" aria-label="Readme" title="Readme">Rd</a>
+    <a href="docs/EULA.md" aria-label="Licence" title="Licence">El</a>
+  </div>
+</footer>
+
+<div class="picker" id="picker" role="listbox" aria-label="Choose a style"></div>
+<script src="site-data.js"></script>
+<script src="glyphdata.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
