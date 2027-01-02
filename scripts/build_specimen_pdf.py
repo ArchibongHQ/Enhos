@@ -1,4 +1,4 @@
-"""Render docs/Enhos-Specimen.pdf from a generated print HTML using local fonts + Chrome."""
+"""Render docs/UbokNwed-Specimen.pdf from a generated print HTML using local fonts + Chrome."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -6,28 +6,28 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = Path(HERE).resolve().parent
 FONTS = ROOT / 'fonts'
-OUT = ROOT / 'docs' / 'Enhos-Specimen.pdf'
+OUT = ROOT / 'docs' / 'UbokNwed-Specimen.pdf'
 TMP = ROOT / 'scripts' / '.cache' / 'specimen.html'
 
 FACES = [
-    ('Enhös', 'normal', 300, 'Enhos-Light.woff2'),
-    ('Enhös', 'italic', 300, 'Enhos-Italic.woff2'),
-    ('Enhös', 'normal', 400, 'Enhos-Regular.woff2'),
-    ('Enhös', 'normal', 500, 'Enhos-Medium.woff2'),
-    ('Enhös Sans', 'normal', 400, 'EnhosSans-Regular.woff2'),
-    ('Enhös Sans', 'italic', 400, 'EnhosSans-Italic.woff2'),
-    ('Enhös Sans', 'normal', 500, 'EnhosSans-Medium.woff2'),
-    ('Enhös Sans', 'normal', 700, 'EnhosSans-Bold.woff2'),
-    ('Enhös Sans', 'normal', 900, 'EnhosSans-Black.woff2'),
-    ('Enhös Mono', 'normal', 400, 'EnhosMono-Regular.woff2'),
+    ('Ubọk N̄wed', 'normal', 300, 'UbokNwed-Light.woff2'),
+    ('Ubọk N̄wed', 'italic', 300, 'UbokNwed-Italic.woff2'),
+    ('Ubọk N̄wed', 'normal', 400, 'UbokNwed-Regular.woff2'),
+    ('Ubọk N̄wed', 'normal', 500, 'UbokNwed-Medium.woff2'),
+    ('Ubọk N̄wed Sans', 'normal', 400, 'UbokNwedSans-Regular.woff2'),
+    ('Ubọk N̄wed Sans', 'italic', 400, 'UbokNwedSans-Italic.woff2'),
+    ('Ubọk N̄wed Sans', 'normal', 500, 'UbokNwedSans-Medium.woff2'),
+    ('Ubọk N̄wed Sans', 'normal', 700, 'UbokNwedSans-Bold.woff2'),
+    ('Ubọk N̄wed Sans', 'normal', 900, 'UbokNwedSans-Black.woff2'),
+    ('Ubọk N̄wed Mono', 'normal', 400, 'UbokNwedMono-Regular.woff2'),
 ]
 face_css = '\n'.join(
     "@font-face{font-family:'%s';font-style:%s;font-weight:%d;src:url('%s') format('woff2');}" % (
         fam, style, wt, (FONTS / f).as_uri()) for fam, style, wt, f in FACES)
 
-SERIF = "'Enhös', Georgia, serif"
-SANS = "'Enhös Sans', Helvetica, Arial, sans-serif"
-MONO = "'Enhös Mono', Consolas, monospace"
+SERIF = "'Ubọk N̄wed', Georgia, serif"
+SANS = "'Ubọk N̄wed Sans', Helvetica, Arial, sans-serif"
+MONO = "'Ubọk N̄wed Mono', Consolas, monospace"
 
 styles = [
     ('Light', 300, 'normal', SERIF), ('Light Italic', 300, 'italic', SERIF),
@@ -50,15 +50,15 @@ specimens = [
     ('Sans Medium', 500, 'normal', SANS, 'Electroencephalograph'),
     ('Sans Bold', 700, 'normal', SANS, 'Mischaracterization'),
     ('Sans Black', 900, 'normal', SANS, 'Overintellectualizing'),
-    ('Mono Regular', 400, 'normal', MONO, 'const enhos = 0.400;'),
+    ('Mono Regular', 400, 'normal', MONO, 'const uboknwed = 0.400;'),
 ]
 from fontTools.ttLib import TTFont
 FONT_FILES = {
-    ('Light', 300, 'normal'): 'Enhos-Light.ttf', ('Light Italic', 300, 'italic'): 'Enhos-Italic.ttf',
-    ('Regular', 400, 'normal'): 'Enhos-Regular.ttf', ('Medium', 500, 'normal'): 'Enhos-Medium.ttf',
-    ('Sans Regular', 400, 'normal'): 'EnhosSans-Regular.ttf', ('Sans Italic', 400, 'italic'): 'EnhosSans-Italic.ttf',
-    ('Sans Medium', 500, 'normal'): 'EnhosSans-Medium.ttf', ('Sans Bold', 700, 'normal'): 'EnhosSans-Bold.ttf',
-    ('Sans Black', 900, 'normal'): 'EnhosSans-Black.ttf', ('Mono Regular', 400, 'normal'): 'EnhosMono-Regular.ttf',
+    ('Light', 300, 'normal'): 'UbokNwed-Light.ttf', ('Light Italic', 300, 'italic'): 'UbokNwed-Italic.ttf',
+    ('Regular', 400, 'normal'): 'UbokNwed-Regular.ttf', ('Medium', 500, 'normal'): 'UbokNwed-Medium.ttf',
+    ('Sans Regular', 400, 'normal'): 'UbokNwedSans-Regular.ttf', ('Sans Italic', 400, 'italic'): 'UbokNwedSans-Italic.ttf',
+    ('Sans Medium', 500, 'normal'): 'UbokNwedSans-Medium.ttf', ('Sans Bold', 700, 'normal'): 'UbokNwedSans-Bold.ttf',
+    ('Sans Black', 900, 'normal'): 'UbokNwedSans-Black.ttf', ('Mono Regular', 400, 'normal'): 'UbokNwedMono-Regular.ttf',
 }
 
 def fit_pt(word, nm, wt, st, max_pt=52, width_pt=486):
@@ -78,22 +78,22 @@ features = [
     ('onum', 'Oldstyle numerals', '012 345 678 9'),
     ('zero', 'Slashed zero', '0 O o 0123456789'),
     ('frac', 'Fractions', '1/2 3/4 7/16'),
-    ('sups', 'Superiors', 'Enhös2 cm3 1st'),
+    ('sups', 'Superiors', 'Ubọk N̄wed2 cm3 1st'),
     ('sinf', 'Inferiors', 'H2O CO2'),
     ('ordn', 'Ordinals', 'No 12 no 3'),
-    ('smcp', 'Small capitals', 'Enhös editorial'),
-    ('c2sc', 'Small capitals from capitals', 'ENHÖS EDITORIAL'),
-    ('case', 'Case-sensitive forms', '(Enhös) [A—Z]'),
+    ('smcp', 'Small capitals', 'Ubọk N̄wed editorial'),
+    ('c2sc', 'Small capitals from capitals', 'UBỌK N̄WED EDITORIAL'),
+    ('case', 'Case-sensitive forms', '(Ubọk N̄wed) [A—Z]'),
     ('ss01', 'Alternate bullet', '• List item'),
 ]
 feat_html = '\n'.join(
     '<div class="fr"><code>%s</code><div><b>%s</b><div class="fex" style="font-feature-settings:\'%s\' 1">%s</div></div></div>' % (
         tag, label, tag, ex) for tag, label, ex in features)
 
-GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &@.,;:!?()[]{}—–-«»„“”‚‘’/\\*#%‰€$£¥¢+=<>±×÷'
+GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz Ọ ọ 0123456789 &@.,;:!?()[]{}—–-«»„“”‚‘’/\\*#%‰€$£¥¢+=<>±×÷'
 glyph_html = ''.join('<span>%s</span>' % ('&nbsp;' if c == ' ' else c) for c in GLYPHS)
 
-HTML = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Enhös — Specimen</title>
+HTML = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ubọk N̄wed — Specimen</title>
 <style>
 %s
 @page{size:A4;margin:0}
@@ -104,7 +104,7 @@ html,body{margin:0;padding:0;background:#000;color:#fff;-webkit-print-color-adju
 .page.light{background:#f4f1ea;color:#111}
 .top{display:flex;justify-content:space-between;font:400 8pt %s;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 .foot{position:absolute;left:16mm;right:16mm;bottom:10mm;display:flex;justify-content:space-between;font:400 7.5pt %s;opacity:.6}
-h1{font:300 120pt/0.84 %s;letter-spacing:-.02em;margin:0}
+h1{font:300 90pt/0.84 %s;letter-spacing:-.02em;margin:0}
 h2{font:300 34pt/1 %s;letter-spacing:-.01em;margin:0 0 4mm}
 .kicker{font:400 8.5pt %s;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6mm;opacity:.75}
 .lead{font:300 20pt/1.22 %s;max-width:150mm;margin:8mm 0 0}
@@ -135,80 +135,80 @@ h2{font:300 34pt/1 %s;letter-spacing:-.01em;margin:0 0 4mm}
 </style></head><body>
 
 <section class="page cover">
-  <div class="top"><span>Enhös Type Foundry</span><span>Specimen · v0.3 · 2027</span></div>
+  <div class="top"><span>Ubọk N̄wed Type Foundry</span><span>Specimen · v0.5 · 2027</span></div>
   <div>
     <div class="kicker">Editorial serif · Neo-grotesque sans · Mono</div>
-    <h1>Enhös<span class="dot">.</span></h1>
+    <h1>Ubọk N̄wed<span class="dot">.</span></h1>
     <p class="lead">A three-part type system for editorial headlines, interface text and code. Three families, one grid.</p>
   </div>
   <div class="meta">
     <div><b>Designer</b>Peter Archibong</div>
     <div><b>Styles</b>Ten styles, TTF + WOFF2</div>
-    <div><b>Glyphs</b>708 in the serif, Basic + Extended Latin</div>
+    <div><b>Glyphs</b>711 in the serif, 420 mapped codepoints</div>
   </div>
-  <div class="foot"><span>© 2027 Peter Archibong · MIT License</span><span>archibonghq.github.io/Enhos</span></div>
+  <div class="foot"><span>© 2027 Peter Archibong · MIT License</span><span>archibonghq.github.io/Ubok-Nwed</span></div>
 </section>
 
 <section class="page light">
-  <div class="top"><span>Enhös</span><span>01 — Styles</span></div>
+  <div class="top"><span>Ubọk N̄wed</span><span>01 — Styles</span></div>
   <div class="kicker" style="margin-top:10mm">The family</div>
   <h2>Ten styles,<br>three voices</h2>
   %s
-  <p class="small" style="margin-top:6mm;max-width:150mm">Enhös carries display and editorial text; Enhös Sans handles interface, body copy and captions; Enhös Mono keeps code, tables and figures in column. All three share cap height, x-height rhythm and proportion.</p>
-  <div class="foot"><span>Enhös — Specimen</span><span>01</span></div>
+  <p class="small" style="margin-top:6mm;max-width:150mm">Ubọk N̄wed carries display and editorial text; Ubọk N̄wed Sans handles interface, body copy and captions; Ubọk N̄wed Mono keeps code, tables and figures in column. All three share a 1000-unit em and closely matched proportions.</p>
+  <div class="foot"><span>Ubọk N̄wed — Specimen</span><span>01</span></div>
 </section>
 
 <section class="page light">
-  <div class="top"><span>Enhös</span><span>02 — Display specimens</span></div>
+  <div class="top"><span>Ubọk N̄wed</span><span>02 — Display specimens</span></div>
   <div style="margin-top:9mm">
   %s
   </div>
-  <div class="foot"><span>Enhös — Specimen</span><span>02</span></div>
+  <div class="foot"><span>Ubọk N̄wed — Specimen</span><span>02</span></div>
 </section>
 
 <section class="page light">
-  <div class="top"><span>Enhös</span><span>03 — Text</span></div>
+  <div class="top"><span>Ubọk N̄wed</span><span>03 — Text</span></div>
   <div style="margin-top:10mm">
     <div class="kicker">Long-form text</div>
     <h2>Reading at<br>every size</h2>
-    <p class="para" style="font-family:%s;font-weight:300">Enhös began with a headline: one line, set large enough to hold a room. The serif does that work with firm stems, fine hairlines and long, quiet serifs. Around it, Enhös Sans keeps the page legible at reading size, and Enhös Mono keeps figures in their columns.</p>
+    <p class="para" style="font-family:%s;font-weight:300">Ubọk N̄wed began with a headline: one line, set large enough to hold a room. The serif does that work with firm stems, fine hairlines and long, quiet serifs. Around it, Ubọk N̄wed Sans keeps the page legible at reading size, and Ubọk N̄wed Mono keeps figures in their columns.</p>
     <p class="para sans" style="font-family:%s;font-weight:400">Set a page in one family or all three — the proportions are shared, so the rhythm holds. The family is released under the MIT License for print, web, product and broadcast, with static styles for every role. Open counters and low contrast keep long passages calm at 14–18 px.</p>
-    <p class="para mono" style="font-family:%s">const enhos = { family: 'Enhös', serif: 300, sans: [400, 500, 700, 900], mono: 400 }; // 600-unit advance, no surprises.</p>
+    <p class="para mono" style="font-family:%s">const uboknwed = { family: 'Ubọk N̄wed', serif: 300, sans: [400, 500, 700, 900], mono: 400 }; // 600-unit advance, no surprises.</p>
     <p class="para" style="font-family:%s;font-weight:300;font-style:italic">Italic leans forward without raising its voice — a gentle slope drawn for emphasis, captions, pull quotes and asides.</p>
   </div>
-  <div class="foot"><span>Enhös — Specimen</span><span>03</span></div>
+  <div class="foot"><span>Ubọk N̄wed — Specimen</span><span>03</span></div>
 </section>
 
 <section class="page light">
-  <div class="top"><span>Enhös</span><span>04 — OpenType features</span></div>
+  <div class="top"><span>Ubọk N̄wed</span><span>04 — OpenType features</span></div>
   <div style="margin-top:9mm">
     <div class="kicker">OpenType</div>
     <h2>Thirteen features,<br>one toggle each</h2>
     %s
   </div>
-  <div class="foot"><span>Enhös — Specimen</span><span>04</span></div>
+  <div class="foot"><span>Ubọk N̄wed — Specimen</span><span>04</span></div>
 </section>
 
 <section class="page light">
-  <div class="top"><span>Enhös</span><span>05 — Glyphs</span></div>
+  <div class="top"><span>Ubọk N̄wed</span><span>05 — Glyphs</span></div>
   <div style="margin-top:10mm">
     <div class="kicker">Character set</div>
     <h2>Basic Latin and<br>extended Latin</h2>
     <div class="glyphs">%s</div>
-    <p class="small" style="margin-top:8mm;max-width:150mm">The serif carries 708 glyphs and 417 mapped codepoints, including small capitals, oldstyle and tabular figures, superiors, inferiors, fractions, accented Latin and ordinals. Sans and Mono cover Basic Latin plus core punctuation and currency.</p>
+    <p class="small" style="margin-top:8mm;max-width:150mm">The serif carries 711 glyphs and 420 mapped codepoints, including small capitals, oldstyle and tabular figures, superiors, inferiors, fractions, accented Latin, ordinals, ọ, Ọ and the combining macron U+0304. Sans and Mono carry 86 glyphs and 85 mapped codepoints: Basic Latin, core punctuation and currency, ọ, Ọ and the combining macron U+0304.</p>
   </div>
-  <div class="foot"><span>Enhös — Specimen</span><span>05</span></div>
+  <div class="foot"><span>Ubọk N̄wed — Specimen</span><span>05</span></div>
 </section>
 
 <section class="page">
-  <div class="top"><span>Enhös Type Foundry</span><span>Licensing</span></div>
+  <div class="top"><span>Ubọk N̄wed Type Foundry</span><span>Licensing</span></div>
   <div class="end">
     <div class="kicker">Licence</div>
-    <h1 style="font-size:56pt;line-height:1">Enhös is free<br>and open source.</h1>
+    <h1 style="font-size:56pt;line-height:1">Ubọk N̄wed is free<br>and open source.</h1>
     <p class="lead" style="font-size:14pt;max-width:155mm">Released under the MIT License: free to use, modify, distribute and sell, including in commercial work, provided the copyright notice and permission notice are included.</p>
-    <p class="small" style="margin-top:8mm;max-width:155mm">Full terms: LICENSE.md · Repository: github.com/ArchibongHQ/Enhos · Specimen site: archibonghq.github.io/Enhos</p>
+    <p class="small" style="margin-top:8mm;max-width:155mm">Full terms: LICENSE.md · Repository: github.com/ArchibongHQ/Ubok-Nwed · Specimen site: archibonghq.github.io/Ubok-Nwed</p>
   </div>
-  <div class="foot"><span>© 2027 Peter Archibong · MIT License</span><span>Enhös — Specimen</span></div>
+  <div class="foot"><span>© 2027 Peter Archibong · MIT License</span><span>Ubọk N̄wed — Specimen</span></div>
 </section>
 
 </body></html>

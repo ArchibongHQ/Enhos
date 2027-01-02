@@ -1,22 +1,22 @@
-/* Enhös — specimen site. Layout & flow follow the editorial specimen-page pattern. */
-@font-face{font-family:"Enhös";src:url("fonts/Enhos-Light.woff2") format("woff2"),url("fonts/Enhos-Light.ttf") format("truetype");font-weight:300;font-style:normal;font-display:swap}
-@font-face{font-family:"Enhös";src:url("fonts/Enhos-Regular.woff2") format("woff2"),url("fonts/Enhos-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Enhös";src:url("fonts/Enhos-Medium.woff2") format("woff2"),url("fonts/Enhos-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Enhös";src:url("fonts/Enhos-Italic.woff2") format("woff2"),url("fonts/Enhos-Italic.ttf") format("truetype");font-weight:300;font-style:italic;font-display:swap}
-@font-face{font-family:"Enhös Sans";src:url("fonts/EnhosSans-Regular.woff2") format("woff2"),url("fonts/EnhosSans-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Enhös Sans";src:url("fonts/EnhosSans-Medium.woff2") format("woff2"),url("fonts/EnhosSans-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Enhös Sans";src:url("fonts/EnhosSans-Bold.woff2") format("woff2"),url("fonts/EnhosSans-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Enhös Sans";src:url("fonts/EnhosSans-Black.woff2") format("woff2"),url("fonts/EnhosSans-Black.ttf") format("truetype");font-weight:900;font-style:normal;font-display:swap}
-@font-face{font-family:"Enhös Sans";src:url("fonts/EnhosSans-Italic.woff2") format("woff2"),url("fonts/EnhosSans-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Enhös Mono";src:url("fonts/EnhosMono-Regular.woff2") format("woff2"),url("fonts/EnhosMono-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+/* Ubọk N̄wed — specimen site. Layout & flow follow the editorial specimen-page pattern. */
+@font-face{font-family:"Ubọk N̄wed";src:url("fonts/UbokNwed-Light.woff2") format("woff2"),url("fonts/UbokNwed-Light.ttf") format("truetype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Ubọk N̄wed";src:url("fonts/UbokNwed-Regular.woff2") format("woff2"),url("fonts/UbokNwed-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Ubọk N̄wed";src:url("fonts/UbokNwed-Medium.woff2") format("woff2"),url("fonts/UbokNwed-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Ubọk N̄wed";src:url("fonts/UbokNwed-Italic.woff2") format("woff2"),url("fonts/UbokNwed-Italic.ttf") format("truetype");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Ubọk N̄wed Sans";src:url("fonts/UbokNwedSans-Regular.woff2") format("woff2"),url("fonts/UbokNwedSans-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Ubọk N̄wed Sans";src:url("fonts/UbokNwedSans-Medium.woff2") format("woff2"),url("fonts/UbokNwedSans-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Ubọk N̄wed Sans";src:url("fonts/UbokNwedSans-Bold.woff2") format("woff2"),url("fonts/UbokNwedSans-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Ubọk N̄wed Sans";src:url("fonts/UbokNwedSans-Black.woff2") format("woff2"),url("fonts/UbokNwedSans-Black.ttf") format("truetype");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"Ubọk N̄wed Sans";src:url("fonts/UbokNwedSans-Italic.woff2") format("woff2"),url("fonts/UbokNwedSans-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Ubọk N̄wed Mono";src:url("fonts/UbokNwedMono-Regular.woff2") format("woff2"),url("fonts/UbokNwedMono-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 
 :root{
   --bg:#000;--fg:#fff;--muted:#808080;
   --mix1:#1c1c1c;--mix2:#383838;--mix3:#555;--mix4:#717171;--mix5:#8d8d8d;--mix6:#aaa;--mix7:#c6c6c6;--mix8:#e2e2e2;
   --accent:#e4001c;--line:rgba(255,255,255,.36);
-  --sans:"Enhös Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
-  --serif:"Enhös",Georgia,"Times New Roman",serif;
-  --mono:"Enhös Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"Ubọk N̄wed Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"Ubọk N̄wed",Georgia,"Times New Roman",serif;
+  --mono:"Ubọk N̄wed Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --gap:10px;--margin:20px;--nav-h:48px;--ease:cubic-bezier(.2,.7,.2,1);
 }
 body.light{
@@ -62,7 +62,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ---------- hero ---------- */
 .hero{height:calc(100vh - var(--nav-h));min-height:520px;display:grid;grid-template-columns:9fr 3fr;align-items:end;padding-bottom:20px;margin-bottom:clamp(48px,10vh,96px)}
-.hero-word{font-family:var(--serif);font-weight:300;font-size:clamp(120px,24.2vw,360px);line-height:.78;letter-spacing:-.035em;margin:0 0 0 -.04em;white-space:nowrap;user-select:none}
+.hero-word{font-family:var(--serif);font-weight:300;font-size:clamp(56px,14.2vw,280px);line-height:.78;letter-spacing:-.035em;margin:0 0 0 -.04em;white-space:nowrap;user-select:none}
 .hero-word .dot{color:var(--accent)}
 .hero-aside{align-self:end;justify-self:end;text-align:right;font-size:12px;line-height:1.6;color:var(--mix5);padding-bottom:10px}
 .hero-aside b{display:block;color:var(--fg);font-weight:500}

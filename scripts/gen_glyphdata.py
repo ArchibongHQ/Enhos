@@ -3,7 +3,7 @@ from fontTools.ttLib import TTFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..'))
-font = TTFont(os.path.join(ROOT, 'fonts', 'Enhos-Light.ttf'))
+font = TTFont(os.path.join(ROOT, 'fonts', 'UbokNwed-Light.ttf'))
 cmap = font.getBestCmap()
 
 groups = {'Uppercase': [], 'Lowercase': [], 'Numerals': [], 'Punctuation': [], 'Symbols & currency': [],
@@ -34,7 +34,7 @@ for cp in sorted(cmap):
 
 order = ['Uppercase', 'Lowercase', 'Numerals', 'Punctuation', 'Symbols & currency', 'Uppercase accents', 'Lowercase accents', 'Miscellaneous']
 data = [{'cat': k, 'items': groups[k]} for k in order if groups[k]]
-out = '/* Enhös glyph set for the glyph inspector — generated from fonts/Enhos-Light.ttf */\nwindow.ENHOS_GLYPHS = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
+out = '/* Ubọk N̄wed glyph set for the glyph inspector — generated from fonts/UbokNwed-Light.ttf */\nwindow.UBOKNWED_GLYPHS = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
 with open(os.path.join(ROOT, 'glyphdata.js'), 'w', encoding='utf-8') as f:
     f.write(out)
 print('groups:', [(d['cat'], len(d['items'])) for d in data], 'total', sum(len(d['items']) for d in data), 'bytes', len(out.encode('utf-8')))

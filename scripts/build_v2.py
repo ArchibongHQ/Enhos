@@ -1,16 +1,27 @@
 #!/usr/bin/env python3
-"""Enhos v2 builder - curved neo-grotesque outlines, weights, full Basic Latin.
+"""Ubok Nwed v2 builder - curved neo-grotesque outlines, weights, full Basic Latin.
 
 Original design drawn from parametric primitives. No source-outline data used.
+Includes dotted O/o (U+1ECC/U+1ECD), combining macron (U+0304) with GPOS
+mark-to-base anchors, and WOFF2 output alongside each TTF.
 """
-import os, math
+import os, math, unicodedata
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.normpath(os.path.join(HERE, "..", "fonts"))
 os.makedirs(FONTS, exist_ok=True)
+
+REPO_URL = "https://github.com/ArchibongHQ/Ubok-Nwed"
+COPYRIGHT = "Copyright (c) 2027 Peter Archibong. Licensed under the MIT License."
+LICENCE_SHORT = "MIT License. See LICENSE.md in the Ubok-Nwed repository."
+
+
+def ascii_fold(s):
+    return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
 
 UPM, ASC, DESC = 1000, 780, -240
 CAP, XH = 720, 540
@@ -555,6 +566,29 @@ def g_qd(p, w, t):
     poly(p, [(60, 700), (160, 700), (150, 560), (60, 580)]); poly(p, [(250, 700), (350, 700), (340, 560), (250, 580)])
 
 
+# ---------------- Ubok Nwed name glyphs ----------------
+def _dot_below(p, cx, w):
+    r = 30 + w * 0.35
+    oval(p, cx, -(40 + r), r, r)
+
+@glyph("uni1ECD", 600, upper=False)
+def g_odotted(p, w, t):
+    g_o(p, w, t)
+    _dot_below(p, 300, w)
+
+@glyph("uni1ECC", 780)
+def g_Odotted(p, w, t):
+    g_O(p, w, t)
+    _dot_below(p, 390, w)
+
+@glyph("uni0304", 0, upper=False)
+def g_combining_macron(p, w, t):
+    # combining macron above; zero advance, positioned by GPOS mark anchors.
+    mw = 360
+    bh = max(24, min(36, round(t * 0.55)))
+    rect(p, -mw / 2, 0, mw / 2, bh)
+
+
 # ----------------------------------------------------------------------
 # Build
 # ----------------------------------------------------------------------
@@ -567,13 +601,38 @@ AGL = {
     "quotesingle": 0x27, "quotedbl": 0x22,
 }
 DIGITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+EXTRA = {"uni1ECC": 0x1ECC, "uni1ECD": 0x1ECD, "uni0304": 0x0304}
 
 
 def uord(name):
     if name in AGL: return AGL[name]
     if name in DIGITS: return 0x30 + DIGITS.index(name)
+    if name in EXTRA: return EXTRA[name]
     if len(name) == 1: return ord(name)
     return None
+
+
+def add_mark_gpos(font):
+    """GPOS mark feature: centre U+0304 over every base glyph."""
+    glyf = font["glyf"]
+    hmtx = font["hmtx"].metrics
+    mg = glyf["uni0304"]
+    mx = round((mg.xMin + mg.xMax) / 2.0)
+    my = mg.yMin
+    lines = ["markClass uni0304 <anchor %d %d> @TOP;" % (mx, my), "feature mark {"]
+    for name in font.getGlyphOrder():
+        if name in (".notdef", "uni0304", "space"):
+            continue
+        g = glyf[name]
+        if g.numberOfContours <= 0 or not hasattr(g, "xMin"):
+            continue
+        if hmtx[name][0] <= 0:
+            continue
+        ax = round((g.xMin + g.xMax) / 2.0)
+        ay = max(g.yMax + 20, 600)
+        lines.append("  pos base %s <anchor %d %d> mark @TOP;" % (name, ax, ay))
+    lines.append("} mark;")
+    addOpenTypeFeaturesFromString(font, "\n".join(lines))
 
 
 def _shear_ops(ops, slant):
@@ -622,42 +681,76 @@ def build_style(family, style, weight, out_name, w=None, slant=0.0, mono=None):
     fb.setupGlyphOrder(order)
     fb.setupCharacterMap(cmap)
     fb.setupGlyf(glyphs)
-    metrics = {n: (600 if mono else ADV.get(n, 500), 40) for n in order}
+    glyf = fb.font["glyf"]
+    for n in order:
+        if n in glyf:
+            glyf[n].recalcBounds(glyf)
+
+    def adv_of(n):
+        if n == "uni0304":
+            return 0
+        return 600 if mono else ADV.get(n, 500)
+
+    metrics = {n: (adv_of(n), 40) for n in order}
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=ASC, descent=DESC)
-    psm = family.replace("\u00f6", "o").replace(" ", "")
+    psm = ascii_fold(family).replace(" ", "")
     fb.setupNameTable({
         "familyName": family, "styleName": style,
         "uniqueFontIdentifier": f"{family} {style} 1.0",
         "fullName": f"{family} {style}", "psName": f"{psm}-{style}",
         "version": "Version 1.0",
-        "copyright": "Copyright (c) 2027 Peter Archibong. Licensed under the MIT License.",
+        "copyright": COPYRIGHT,
     })
     nm = fb.font["name"]
     nm.names = []
-    for nid, val in ((1, family), (2, style), (3, f"{family}:2027:{style}"),
-                     (4, f"{family} {style}"), (5, "Version 1.0"),
-                     (6, f"{psm}-{style}"), (0, "Copyright (c) 2027 Peter Archibong. Licensed under the MIT License.")):
+    records = {
+        0: COPYRIGHT,
+        1: family, 2: style, 3: f"{family} {style} 1.0",
+        4: f"{family} {style}", 5: "Version 1.0", 6: f"{psm}-{style}",
+        7: f"{family} is a trademark of Peter Archibong.",
+        8: "Peter Archibong", 9: "Peter Archibong",
+        11: REPO_URL, 13: LICENCE_SHORT, 14: REPO_URL + "/blob/main/LICENSE.md",
+    }
+    # Mac Roman cannot encode U+1ECD / U+0304: Mac records get the ASCII fold
+    # ("Ubok Nwed"), Windows records keep the exact Unicode name.
+    for nid, val in records.items():
         nm.setName(val, nid, 3, 1, 0x0409)
         try:
-            nm.setName(val, nid, 1, 0, 0)
+            nm.setName(ascii_fold(val), nid, 1, 0, 0)
         except Exception:
             pass
     fb.setupOS2(
         sTypoAscender=ASC, sTypoDescender=DESC,
-        usWinAscent=ASC, usWinDescent=abs(DESC),
-        sxHeight=XH, sCapHeight=CAP, usWeightClass=weight,
+        usWinAscent=900, usWinDescent=abs(DESC),
+        sxHeight=XH, sCapHeight=CAP, usWeightClass=weight, fsType=0,
     )
+    sel = 0
+    if slant:
+        sel |= 0x01
+    if style == "Bold":
+        sel |= 0x20
+    if weight == 400 and not slant:
+        sel |= 0x40
+    fb.font["OS/2"].fsSelection = sel
+    fb.font["head"].macStyle = (0x01 if style == "Bold" else 0) | (0x02 if slant else 0)
     fb.setupPost()
+    add_mark_gpos(fb.font)
     path = os.path.join(FONTS, out_name)
+    fb.font.flavor = None
     fb.save(path)
-    return path
+    woff2 = os.path.join(FONTS, os.path.splitext(out_name)[0] + ".woff2")
+    fb.font.flavor = "woff2"
+    fb.save(woff2)
+    return path, woff2
 
 
 if __name__ == "__main__":
-    print(build_style("Enh\u00f6s Sans", "Regular", 400, "EnhosSans-Regular.ttf"))
-    print(build_style("Enh\u00f6s Sans", "Medium", 500, "EnhosSans-Medium.ttf"))
-    print(build_style("Enh\u00f6s Sans", "Bold", 700, "EnhosSans-Bold.ttf"))
-    print(build_style("Enh\u00f6s Sans", "Black", 900, "EnhosSans-Black.ttf"))
-    print(build_style("Enh\u00f6s Sans", "Italic", 400, "EnhosSans-Italic.ttf", slant=0.21))
-    print(build_style("Enh\u00f6s Mono", "Regular", 400, "EnhosMono-Regular.ttf", w=88, mono=True))
+    SANS = "Ub\u1ecdk N\u0304wed Sans"
+    MONO = "Ub\u1ecdk N\u0304wed Mono"
+    print(build_style(SANS, "Regular", 400, "UbokNwedSans-Regular.ttf"))
+    print(build_style(SANS, "Medium", 500, "UbokNwedSans-Medium.ttf"))
+    print(build_style(SANS, "Bold", 700, "UbokNwedSans-Bold.ttf"))
+    print(build_style(SANS, "Black", 900, "UbokNwedSans-Black.ttf"))
+    print(build_style(SANS, "Italic", 400, "UbokNwedSans-Italic.ttf", slant=0.21))
+    print(build_style(MONO, "Regular", 400, "UbokNwedMono-Regular.ttf", w=88, mono=True))

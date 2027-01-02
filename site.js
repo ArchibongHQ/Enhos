@@ -1,17 +1,17 @@
-/* Enhös specimen site — interactions. */
+/* Ubọk N̄wed specimen site — interactions. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var FAM = {
-    serif: '"Enhös", Georgia, "Times New Roman", serif',
-    sans: '"Enhös Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif',
-    mono: '"Enhös Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
+    serif: '"Ubọk N̄wed", Georgia, "Times New Roman", serif',
+    sans: '"Ubọk N̄wed Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif',
+    mono: '"Ubọk N̄wed Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
   };
-  var STYLES = window.ENHOS_STYLES || [];
-  var FEATURES = window.ENHOS_FEATURES || [];
-  var CARDS = window.ENHOS_INUSE || [];
-  var GG = window.ENHOS_GLYPHS || [];
+  var STYLES = window.UBOKNWED_STYLES || [];
+  var FEATURES = window.UBOKNWED_FEATURES || [];
+  var CARDS = window.UBOKNWED_INUSE || [];
+  var GG = window.UBOKNWED_GLYPHS || [];
   var className = { serif: 'serif', sans: 'sans', mono: 'mono' };
 
   function styleEl(el, s) {
@@ -22,10 +22,10 @@
 
   /* ---------------- theme + nav ---------------- */
   var themeBtn = $('#themeBtn');
-  try { if (localStorage.getItem('enhos-theme') === 'light') document.body.classList.add('light'); } catch (e) {}
+  try { if (localStorage.getItem('uboknwed-theme') === 'light') document.body.classList.add('light'); } catch (e) {}
   themeBtn.addEventListener('click', function () {
     var light = document.body.classList.toggle('light');
-    try { localStorage.setItem('enhos-theme', light ? 'light' : 'dark'); } catch (e) {}
+    try { localStorage.setItem('uboknwed-theme', light ? 'light' : 'dark'); } catch (e) {}
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', light ? '#ffffff' : '#000000');
   });
@@ -220,7 +220,7 @@
   });
 
   // long-form voices
-  var multiText = 'Enhös began with a headline: one line, set large enough to hold a room. The serif does that work with firm stems, fine hairlines and long, quiet serifs. Around it, Enhös Sans keeps the page legible at reading size, and Enhös Mono keeps figures in their columns. Set a page in one family or all three — the proportions are shared, so the rhythm holds. The family is released under the MIT License for print, web, product and broadcast, with static styles for every role.';
+  var multiText = 'Ubọk N̄wed began with a headline: one line, set large enough to hold a room. The serif does that work with firm stems, fine hairlines and long, quiet serifs. Around it, Ubọk N̄wed Sans keeps the page legible at reading size, and Ubọk N̄wed Mono keeps figures in their columns. Set a page in one family or all three — the proportions are shared, so the rhythm holds. The family is released under the MIT License for print, web, product and broadcast, with static styles for every role.';
   var multiStyles = [4, 6, 7, 2];
   var multiMount = $('#multiList');
   multiStyles.forEach(function (idx) {
@@ -382,7 +382,7 @@
     });
     var more = document.createElement('div'); more.className = 'iu-more'; more.id = 'iuMore';
     var btn = document.createElement('button'); btn.type = 'button';
-    btn.innerHTML = 'See more Enhös in use <span>→</span>';
+    btn.innerHTML = 'See more Ubọk N̄wed in use <span>→</span>';
     btn.addEventListener('click', function () {
       $$('.hidden-card', mount).forEach(function (el) { el.classList.remove('hidden-card'); });
       more.remove();
@@ -397,7 +397,7 @@
     e.preventDefault();
     var val = $('#subEmail').value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { subMsg.textContent = 'Enter a valid email address.'; return; }
-    subMsg.textContent = 'Thank you — updates about Enhös will go to ' + val + '.';
+    subMsg.textContent = 'Thank you — updates about Ubọk N̄wed will go to ' + val + '.';
     subForm.querySelector('button').disabled = true;
     $('#subEmail').disabled = true;
   });
@@ -408,5 +408,5 @@
   if (bt) bt.textContent = 'Site build ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear() + ' at ' + hh + ':' + mm + ap;
 
   // expose for debugging
-  window.Enhos = { editors: editors, fit: refreshFlexible, closePicker: closePicker };
+  window.UbokNwed = { editors: editors, fit: refreshFlexible, closePicker: closePicker };
 })();

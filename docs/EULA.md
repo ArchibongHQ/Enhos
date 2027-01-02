@@ -1,6 +1,6 @@
-# Enhös — Licence
+# Ubọk N̄wed — Licence
 
-Enhös (Enhös, Enhös Sans, Enhös Mono), the specimen site and the build scripts
+Ubọk N̄wed, Ubọk N̄wed Sans, Ubọk N̄wed Mono, the specimen site and the build scripts
 are released under the **MIT License**.
 
 Copyright (c) 2027 Peter Archibong

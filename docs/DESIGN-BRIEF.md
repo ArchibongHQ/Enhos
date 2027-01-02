@@ -1,6 +1,6 @@
-# Enhös — Design Brief v2.0 (supersedes v1.0)
+# Ubọk N̄wed — Design Brief v2.0 (supersedes v1.0)
 
-**Type family:** Enhös (original work; © Peter Archibong)
+**Type family:** Ubọk N̄wed (original work; © Peter Archibong)
 **Classification:** Transitional / editorial display **serif** — high stroke contrast, bracketed serifs, ball terminals
 **Family scope:** Roman (Regular 400, Medium 500, Semibold 600), Italic, Mono 400
 
@@ -45,7 +45,7 @@
 - Serif logic: stems get top+bottom serifs; arms get vertical end serifs;
   ascenders/descenders shortened serifs; round letters serifless.
 
-## 4. Custom quirks (Enhös-only)
+## 4. Custom quirks (Ubọk N̄wed-only)
 - **Ball terminals** slightly oversized (radius ≈ 0.42 × stem) and pulled 10 units
   outward for extra sparkle at display sizes.
 - **`g`** single-bowl with ear ball, shallow descender loop.
@@ -58,11 +58,11 @@
 
 Reference audit of griffin.com shows the site sets three faces: an editorial display
 serif for headlines (light weight), a neo-grotesque variable sans for interface/body,
-and a mono for code. Enhös mirrors that hierarchy with original designs:
+and a mono for code. Ubọk N̄wed mirrors that hierarchy with original designs:
 
-- **Enhös** (editorial serif): Light 300, Regular 400, Medium 500, Italic 400
-- **Enhös Sans** (neo-grotesque): Regular 400, Medium 500, Bold 700, Black 900, Italic 400
-- **Enhös Mono**: Regular 400 (fixed 600-unit advance)
+- **Ubọk N̄wed** (editorial serif): Light 300, Regular 400, Medium 500, Italic 400
+- **Ubọk N̄wed Sans** (neo-grotesque): Regular 400, Medium 500, Bold 700, Black 900, Italic 400
+- **Ubọk N̄wed Mono**: Regular 400 (fixed 600-unit advance)
 
 Variable `wght` axis remains planned.
 
