@@ -23,6 +23,10 @@ LICENCE_SHORT = "MIT License. See LICENSE.md in the Ubok-Nwed repository."
 def ascii_fold(s):
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
 
+# Fixed build timestamp (2027-01-02 00:00:00 UTC, seconds since 1904-01-01) so that
+# repeated builds produce byte-identical files.
+BUILD_TIME = 3881692800
+
 UPM, ASC, DESC = 1000, 780, -240
 CAP, XH = 720, 540
 OS_TOP, OS_BOT = 12, 12  # overshoot
@@ -736,6 +740,11 @@ def build_style(family, style, weight, out_name, w=None, slant=0.0, mono=None):
     fb.font["head"].macStyle = (0x01 if style == "Bold" else 0) | (0x02 if slant else 0)
     fb.setupPost()
     add_mark_gpos(fb.font)
+    if "FFTM" in fb.font:
+        del fb.font["FFTM"]
+    fb.font["head"].created = BUILD_TIME
+    fb.font["head"].modified = BUILD_TIME
+    fb.font.recalcTimestamp = False
     path = os.path.join(FONTS, out_name)
     fb.font.flavor = None
     fb.save(path)

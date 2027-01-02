@@ -43,10 +43,41 @@ are done with fontTools and cross-checked against the REA string evidence.
    commercial licence (history kept for provenance; working tree checked, no current file
    advertises a paid commercial licence).
 
+## Release 0.5 rename verification (2 January 2027)
+
+- GitHub repository renamed to `ArchibongHQ/Ubok-Nwed`, homepage set to
+  `https://archibonghq.github.io/Ubok-Nwed/`, topics set to font, monospace, opentype,
+  sans, serif, typeface, typography, woff2; local folder renamed to `Ubok-Nwed`.
+- Pages rebuilt from `main` at commit `1bcf26a`; live check with headless Chrome:
+  HTTP 200 for the page, `fonts/UbokNwed-Light.woff2` (34,532 bytes) and all ten fonts
+  loaded, hero wordmark is "Ubọk N̄wed." set in the serif family, no console errors,
+  no failed requests, no HTTP >= 400, and no `enh` string in the rendered page.
+- Local text scan: no `enh` occurrences remain in tracked text files and no filenames
+  contain `enh`; `Enhos-Fonts.zip` and `docs/Enhos-Specimen.pdf` replaced by
+  `UbokNwed-Fonts.zip` and `docs/UbokNwed-Specimen.pdf`.
+- `python scripts/check_readme.py README.md --strict`: 3,826 words, 5 badges,
+  score 100/100, 0 failures, 0 warnings; `docs/README.md` is a byte-identical copy.
+
+## Phase 1 completion (2 January 2027)
+
+- Added `scripts/audit_fonts.py`: checks all 10 TTF + 10 WOFF2 files for required
+  tables, name records (family, style, full name, PostScript name, trademark,
+  MIT licence and repository URL), cmap and glyph counts, name glyph coverage,
+  zero-width U+0304, fixed 600-unit mono advance, GPOS features, GDEF mark class,
+  WOFF2 parity with the TTF, deterministic `head` timestamps, absent `FFTM`,
+  and absence of reference leakage strings. Result: `AUDIT PASSED`, 10/10 styles.
+- `scripts/build_serif_ref.py` now deletes the `FFTM` table and pins
+  `head.created`/`head.modified` to `BUILD_TIME = 3881692800` (2027-01-02 00:00:00 UTC)
+  with `recalcTimestamp = False`; `scripts/build_v2.py` pins the same values.
+- Determinism check: two consecutive full builds of all 20 font files produced
+  identical SHA-256 hashes for every file.
+- `glyphdata.js`, `UbokNwed-Fonts.zip` and `docs/UbokNwed-Specimen.pdf` were rebuilt
+  from the deterministic fonts.
+
 ## Phase gates
 
 - Phase 0: **complete** (this report).
-- Phase 1: audit script, `FFTM` removal, deterministic builds.
+- Phase 1: **complete** (audit script, `FFTM` removal, deterministic builds).
 - Phase 2: kerning/anchors for the serif; accents, kerning and features for Sans; Mono extensions.
 - Phase 3: REA exposure + browser capture on the rebuilt site.
 - Phase 4/5: site, PDF, zip, README, release.

@@ -284,7 +284,7 @@ The site has no configuration file. To preview on another port, pass it to the s
 ```text
 Ubok-Nwed/
   fonts/                  Ten static styles, TTF + WOFF2 (UbokNwed-*, UbokNwedSans-*, UbokNwedMono-*)
-  scripts/                Font builders, zip and PDF builders, glyph data generator
+  scripts/                Font builders, font audit, zip and PDF builders, glyph data generator
   scripts/.cache/         Git-ignored cache for the licensed serif reference source
   docs/                   Design brief, licence note, audit notes, PDF specimen, site screenshot
   index.html              Specimen site entry page
@@ -314,6 +314,7 @@ Everything else is generated or optional: `scripts/.cache/` holds the git-ignore
 | Regenerate glyph inspector data | `python scripts/gen_glyphdata.py` |
 | Build download package | `python scripts/build_fonts_zip.py` |
 | Build PDF specimen | `python scripts/build_specimen_pdf.py` |
+| Audit built fonts | `python scripts/audit_fonts.py` |
 | Run tests | No automated test suite yet; see [Standard Procedure](#standard-procedure) for the manual checks |
 
 Both font builders write TTF and WOFF2 files into `fonts/`. The serif builder reads `scripts/.cache/serif-source.woff2` unless `UBOKNWED_SERIF_SOURCE` is set. The PDF builder uses Playwright with local Chrome and writes `docs/UbokNwed-Specimen.pdf`. The site needs no build step.
@@ -340,12 +341,12 @@ N̄ is the letter N followed by combining macron U+0304. Apps that support OpenT
 
 ## Status and Roadmap
 
-Current release: **0.5** (2 January 2027). The rename to Ubọk N̄wed, the name glyphs and this README are done; the font and site hardening below is next.
+Current release: **0.5** (2 January 2027). The rename to Ubọk N̄wed, the name glyphs, deterministic builds, the font audit script and this README are done; the font and site hardening below is next.
 
 **Next**
 
 - Add the remaining Basic Latin symbols (`` $ % & < > @ [ ] ^ _ ` { | } ~ ``), accented Latin, kerning and OpenType features to Sans and Mono.
-- Remove the residual FontForge timestamp table from the serif fonts and make font builds deterministic (reproducible timestamps and table order).
+- Publish automated tests around `scripts/audit_fonts.py` and the specimen site checks.
 
 **Later**
 

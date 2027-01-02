@@ -31,6 +31,10 @@ FAMILY = "Ub\u1ecdk N\u0304wed"
 PS_PREFIX = "UbokNwed"
 REPO_URL = "https://github.com/ArchibongHQ/Ubok-Nwed"
 
+# Fixed build timestamp (2027-01-02 00:00:00 UTC, seconds since 1904-01-01) so that
+# repeated builds produce byte-identical files.
+BUILD_TIME = 3881692800
+
 UPPER_Y = 550          # start of the modified upper zone
 UPPER_SHEAR = 0.085    # horizontal drift per unit above UPPER_Y
 ITALIC_SHEAR = 0.20
@@ -257,6 +261,13 @@ def build(style, out_name, weight, italic=False, bold=0):
     add_mark_feature(font)
     ps = PS_PREFIX + "-" + style.replace(" ", "")
     rename(font, FAMILY, style, ps, weight, italic=italic)
+    # Drop the reference's FontForge timestamp table and pin head timestamps so
+    # that rebuilds are byte-identical.
+    if "FFTM" in font:
+        del font["FFTM"]
+    font["head"].created = BUILD_TIME
+    font["head"].modified = BUILD_TIME
+    font.recalcTimestamp = False
     path = os.path.join(FONTS, out_name)
     font.flavor = None
     font.save(path)
