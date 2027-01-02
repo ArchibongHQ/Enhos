@@ -146,7 +146,7 @@ h2{font:300 34pt/1 %s;letter-spacing:-.01em;margin:0 0 4mm}
     <div><b>Styles</b>Ten styles, TTF + WOFF2</div>
     <div><b>Glyphs</b>708 in the serif, Basic + Extended Latin</div>
   </div>
-  <div class="foot"><span>© 2027 Peter Archibong. All rights reserved.</span><span>archibonghq.github.io/Enhos</span></div>
+  <div class="foot"><span>© 2027 Peter Archibong · MIT License</span><span>archibonghq.github.io/Enhos</span></div>
 </section>
 
 <section class="page light">
@@ -172,7 +172,7 @@ h2{font:300 34pt/1 %s;letter-spacing:-.01em;margin:0 0 4mm}
     <div class="kicker">Long-form text</div>
     <h2>Reading at<br>every size</h2>
     <p class="para" style="font-family:%s;font-weight:300">Enhös began with a headline: one line, set large enough to hold a room. The serif does that work with firm stems, fine hairlines and long, quiet serifs. Around it, Enhös Sans keeps the page legible at reading size, and Enhös Mono keeps figures in their columns.</p>
-    <p class="para sans" style="font-family:%s;font-weight:400">Set a page in one family or all three — the proportions are shared, so the rhythm holds. The family is licensed for print, web, product and broadcast, with static styles for every role. Open counters and low contrast keep long passages calm at 14–18 px.</p>
+    <p class="para sans" style="font-family:%s;font-weight:400">Set a page in one family or all three — the proportions are shared, so the rhythm holds. The family is released under the MIT License for print, web, product and broadcast, with static styles for every role. Open counters and low contrast keep long passages calm at 14–18 px.</p>
     <p class="para mono" style="font-family:%s">const enhos = { family: 'Enhös', serif: 300, sans: [400, 500, 700, 900], mono: 400 }; // 600-unit advance, no surprises.</p>
     <p class="para" style="font-family:%s;font-weight:300;font-style:italic">Italic leans forward without raising its voice — a gentle slope drawn for emphasis, captions, pull quotes and asides.</p>
   </div>
@@ -204,11 +204,11 @@ h2{font:300 34pt/1 %s;letter-spacing:-.01em;margin:0 0 4mm}
   <div class="top"><span>Enhös Type Foundry</span><span>Licensing</span></div>
   <div class="end">
     <div class="kicker">Licence</div>
-    <h1 style="font-size:56pt;line-height:1">Enhös is a paid<br>commercial typeface.</h1>
-    <p class="lead" style="font-size:14pt;max-width:155mm">Perpetual, one-off licence fees across Desktop, Web, App, Advertising, Broadcast, OEM and Enterprise tiers. Trial fonts are for evaluation only and may not be used for commercial output. Not available on Google Fonts or any free font library.</p>
-    <p class="small" style="margin-top:8mm;max-width:155mm">Full terms: docs/EULA.md · Repository: github.com/ArchibongHQ/Enhos · Specimen site: archibonghq.github.io/Enhos</p>
+    <h1 style="font-size:56pt;line-height:1">Enhös is free<br>and open source.</h1>
+    <p class="lead" style="font-size:14pt;max-width:155mm">Released under the MIT License: free to use, modify, distribute and sell, including in commercial work, provided the copyright notice and permission notice are included.</p>
+    <p class="small" style="margin-top:8mm;max-width:155mm">Full terms: LICENSE.md · Repository: github.com/ArchibongHQ/Enhos · Specimen site: archibonghq.github.io/Enhos</p>
   </div>
-  <div class="foot"><span>© 2027 Peter Archibong. All rights reserved.</span><span>Enhös — Specimen</span></div>
+  <div class="foot"><span>© 2027 Peter Archibong · MIT License</span><span>Enhös — Specimen</span></div>
 </section>
 
 </body></html>

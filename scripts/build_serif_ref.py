@@ -96,13 +96,13 @@ def rename(font, family, style, ps, weight, italic=False, copyright_=None):
     full = f"{family} {style}"
     unique = f"{family} {style} 1.0"
     entries = {
-        0: copyright_ or "Copyright 2027 Peter Archibong. All rights reserved.",
+        0: copyright_ or "Copyright (c) 2027 Peter Archibong. Licensed under the MIT License.",
         1: family, 2: style, 3: unique, 4: full, 5: "Version 1.0",
         6: ps, 7: f"{family} is a trademark of Peter Archibong.",
         8: "Peter Archibong", 9: "Peter Archibong",
         11: "https://github.com/ArchibongHQ/Enhos",
-        13: "Commercial licence. See docs/EULA.md in the Enhos repository.",
-        14: "https://github.com/ArchibongHQ/Enhos/blob/main/docs/EULA.md",
+        13: "MIT License. See LICENSE.md in the Enhos repository.",
+        14: "https://github.com/ArchibongHQ/Enhos/blob/main/LICENSE.md",
     }
     nm.names = []
     for nid, val in entries.items():

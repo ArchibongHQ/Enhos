@@ -631,13 +631,13 @@ def build_style(family, style, weight, out_name, w=None, slant=0.0, mono=None):
         "uniqueFontIdentifier": f"{family} {style} 1.0",
         "fullName": f"{family} {style}", "psName": f"{psm}-{style}",
         "version": "Version 1.0",
-        "copyright": "Copyright 2027 Peter Archibong. All rights reserved.",
+        "copyright": "Copyright (c) 2027 Peter Archibong. Licensed under the MIT License.",
     })
     nm = fb.font["name"]
     nm.names = []
     for nid, val in ((1, family), (2, style), (3, f"{family}:2027:{style}"),
                      (4, f"{family} {style}"), (5, "Version 1.0"),
-                     (6, f"{psm}-{style}"), (0, "Copyright 2027 Peter Archibong. All rights reserved.")):
+                     (6, f"{psm}-{style}"), (0, "Copyright (c) 2027 Peter Archibong. Licensed under the MIT License.")):
         nm.setName(val, nid, 3, 1, 0x0409)
         try:
             nm.setName(val, nid, 1, 0, 0)

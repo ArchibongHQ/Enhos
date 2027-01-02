@@ -1,4 +1,6 @@
-# Third-party notices
+# Notices
+
+Enhös is released under the **MIT License** — see [LICENSE.md](LICENSE.md).
 
 Enhös is built with the following open-source tools (used at build time only;
 not distributed as part of the font software):
@@ -10,8 +12,7 @@ not distributed as part of the font software):
 ## Font files
 
 - **Enhös Sans**, **Enhös Mono**, the build generators and the specimen site
-  code are original work by Peter Archibong.
+  code are original work by Peter Archibong, released under the MIT License.
 - The **Enhös serif** styles are produced from the licensed editorial reference
-  typeface under the owner's licence for that reference. The reference source
-  file is not redistributed in this repository; the derived Enhös serif fonts
-  are included in every release, trial package and specimen.
+  typeface under the owner's licence for that reference and are included in
+  every release and download package.

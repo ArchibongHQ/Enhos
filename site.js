@@ -220,7 +220,7 @@
   });
 
   // long-form voices
-  var multiText = 'Enhös began with a headline: one line, set large enough to hold a room. The serif does that work with firm stems, fine hairlines and long, quiet serifs. Around it, Enhös Sans keeps the page legible at reading size, and Enhös Mono keeps figures in their columns. Set a page in one family or all three — the proportions are shared, so the rhythm holds. The family is licensed for print, web, product and broadcast, with static styles for every role.';
+  var multiText = 'Enhös began with a headline: one line, set large enough to hold a room. The serif does that work with firm stems, fine hairlines and long, quiet serifs. Around it, Enhös Sans keeps the page legible at reading size, and Enhös Mono keeps figures in their columns. Set a page in one family or all three — the proportions are shared, so the rhythm holds. The family is released under the MIT License for print, web, product and broadcast, with static styles for every role.';
   var multiStyles = [4, 6, 7, 2];
   var multiMount = $('#multiList');
   multiStyles.forEach(function (idx) {

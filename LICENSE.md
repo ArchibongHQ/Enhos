@@ -1,11 +1,21 @@
-# Enhös Licence
+MIT License
 
-Copyright © 2027 Peter Archibong. All rights reserved.
+Copyright (c) 2027 Peter Archibong
 
-Enhös is a paid commercial typeface. Use of the fonts is governed by the
-commercial licence in [docs/EULA.md](docs/EULA.md). Trial files, if provided,
-are for evaluation only and may not be used for commercial output.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Enhös is not distributed through Google Fonts or any free font library.
-"Enhös" is an unregistered trade mark of Peter Archibong; UK IPO registration
-is planned (classes 9 and 42).
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
